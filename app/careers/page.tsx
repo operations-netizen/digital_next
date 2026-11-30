@@ -30,6 +30,85 @@ const heroMeta = [
   'Long-term Ownership',
 ]
 
+/** Line glyphs (24-unit grid, stroked) for the discipline index, by name. */
+const disciplineIcons: Record<string, React.ReactNode> = {
+  Engineering: <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />,
+  Product: (
+    <>
+      <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z" />
+      <path d="M4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5" />
+    </>
+  ),
+  Marketing: <path d="M4 17l5-5 4 4 7-7M14 9h6v6" />,
+  Sales: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="0.6" />
+    </>
+  ),
+  Operations: (
+    <>
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="17" r="2" />
+    </>
+  ),
+  'People & Talent': (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+      <path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6" />
+    </>
+  ),
+}
+
+/** Glyphs for the six values, in the order of `values`. */
+const valueIcons: React.ReactNode[] = [
+  // Craft - a cut stone
+  <path key="craft" d="M7 4h10l4 5-9 11L3 9l4-5zM3 9h18M9.5 4L12 20l2.5-16" />,
+  // Ownership - a key
+  <g key="own">
+    <circle cx="8" cy="15" r="4" />
+    <path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2" />
+  </g>,
+  // Clarity - an eye
+  <g key="clarity">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </g>,
+  // Long-term - a clock
+  <g key="long">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </g>,
+  // Team - two people
+  <g key="team">
+    <circle cx="9" cy="8" r="3" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    <path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6" />
+  </g>,
+  // Learning - an open book
+  <path key="learn" d="M12 6.5C10 5 7 4.5 4 4.5v14c3 0 6 .5 8 2 2-1.5 5-2 8-2v-14c-3 0-6 .5-8 2zM12 6.5v14" />,
+]
+
+function Glyph({ children, className = 'h-[1.125rem] w-[1.125rem]' }: { children: React.ReactNode; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  )
+}
+
 export default function CareersPage() {
   return (
     <>
@@ -96,20 +175,25 @@ export default function CareersPage() {
               </Reveal>
             </div>
 
-            {/* Career index - the areas people build in, as a contents list
-                (same treatment as the /brands index): label aligned with the
-                Careers eyebrow, each row jumps to open roles. Hover: number
-                and name turn accent, name nudges right, a down arrow shows. */}
+            {/* Career index - the disciplines people build in, each with its
+                own line glyph in a hairline tile; every row jumps to open
+                roles. Hover (the site's language): soft tint, accent rule
+                drawn across the top, the tile fills indigo, the name nudges
+                right in accent and the number gives way to a down arrow. */}
             <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.2}>
               <ul className="border-b border-line">
                 {careerIndex.map((c, i) => (
                   <li key={c.name}>
                     <a
                       href="#open-roles"
-                      className="group flex items-center gap-5 border-t border-line py-3 outline-none focus-visible:bg-[#FAFAFC]"
+                      className="group relative flex items-center gap-4 border-t border-line py-3.5 pl-1 pr-2 outline-none transition-colors duration-[400ms] ease-editorial hover:bg-[#FAFAFC] focus-visible:bg-[#FAFAFC]"
                     >
-                      <span className="w-6 shrink-0 font-mono text-[0.6875rem] tabular-nums tracking-[0.12em] text-accent/70 transition-colors duration-[400ms] ease-editorial group-hover:text-accent">
-                        {String(i + 1).padStart(2, '0')}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-[400ms] ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                      />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-accent shadow-[0_6px_16px_-10px_rgba(17,17,17,0.25)] transition-[background-color,border-color,color,box-shadow] duration-[400ms] ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_10px_24px_-10px_rgba(79,70,255,0.7)]">
+                        <Glyph>{disciplineIcons[c.name]}</Glyph>
                       </span>
                       <span className="min-w-0 flex-1 transition-transform duration-[400ms] ease-editorial group-hover:translate-x-1">
                         <span className="block font-serif text-[1.25rem] leading-tight tracking-tight text-ink transition-colors duration-[400ms] ease-editorial group-hover:text-accent">
@@ -119,11 +203,16 @@ export default function CareersPage() {
                           {c.focus}
                         </span>
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className="text-accent opacity-0 transition-[opacity,transform] duration-[400ms] ease-editorial group-hover:translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
-                      >
-                        &darr;
+                      <span className="relative w-6 shrink-0 text-right">
+                        <span className="font-mono text-[0.6875rem] tabular-nums tracking-[0.12em] text-accent/60 transition-opacity duration-[400ms] ease-editorial group-hover:opacity-0 group-focus-visible:opacity-0">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 -translate-y-1 text-accent opacity-0 transition-[opacity,transform] duration-[400ms] ease-editorial group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                        >
+                          &darr;
+                        </span>
                       </span>
                     </a>
                   </li>
@@ -261,31 +350,48 @@ export default function CareersPage() {
 
             {/* Values as their own contrast: each is "X over Y", so the kept
                 word is set large in ink and "over Y" sits beneath it, quieter
-                and in italic. One hairline panel, 3-up; the site's hover. */}
+                and in italic. One hairline panel, 3-up. Each cell carries a
+                line glyph and a large ghost numeral; on hover (the site's
+                language) the glyph tile fills indigo, the kept word turns
+                accent, and a rule strikes through the word it wins over. */}
             <div className="mt-10 grid border-l border-t border-line sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
               {values.map((v, i) => {
                 const [keep, over] = v.title.split(/\s+over\s+/i)
                 return (
                   <Reveal key={v.title} delay={(i % 3) * 0.06} className="h-full">
-                    <div className="group relative h-full border-b border-r border-line px-6 py-7 transition-colors duration-500 ease-editorial hover:bg-[#FAFAFC] sm:px-8 sm:py-8">
+                    <div className="group relative h-full overflow-hidden border-b border-r border-line px-6 py-8 transition-colors duration-500 ease-editorial hover:bg-[#FAFAFC] sm:px-8 sm:py-9">
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-editorial group-hover:scale-x-100"
+                        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-editorial group-hover:scale-x-100"
                       />
-                      <span className="font-mono text-[0.6875rem] tabular-nums tracking-meta text-accent/70 transition-colors duration-500 ease-editorial group-hover:text-accent">
+                      {/* ghost numeral, bottom right */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-4 right-4 select-none font-serif text-[6.5rem] font-light leading-none tracking-tightest text-ink/[0.035] transition-[color,transform] duration-700 ease-editorial group-hover:-translate-y-1 group-hover:text-accent/[0.09] sm:right-6"
+                      >
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="mt-5 transition-transform duration-500 ease-editorial group-hover:translate-x-1">
-                        <span className="block font-serif text-[1.75rem] font-normal leading-none tracking-tight text-ink transition-colors duration-500 ease-editorial group-hover:text-accent">
+                      <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-accent/20 bg-accent/[0.06] text-accent transition-[background-color,border-color,color,box-shadow] duration-500 ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_12px_28px_-10px_rgba(79,70,255,0.7)]">
+                        <Glyph className="h-5 w-5">{valueIcons[i]}</Glyph>
+                      </span>
+                      <h3 className="relative mt-6 transition-transform duration-500 ease-editorial group-hover:translate-x-1">
+                        <span className="block font-serif text-[1.875rem] font-normal leading-none tracking-tight text-ink transition-colors duration-500 ease-editorial group-hover:text-accent">
                           {keep}
                         </span>
                         {over && (
-                          <span className="mt-1.5 block font-serif text-[1.0625rem] italic leading-snug text-muted">
-                            over {over}
+                          <span className="mt-2 block font-serif text-[1.0625rem] italic leading-snug text-muted">
+                            over{' '}
+                            <span className="relative inline-block">
+                              {over}
+                              <span
+                                aria-hidden="true"
+                                className="absolute left-0 top-[58%] h-px w-full origin-left scale-x-0 bg-accent transition-transform delay-100 duration-500 ease-editorial group-hover:scale-x-100"
+                              />
+                            </span>
                           </span>
                         )}
                       </h3>
-                      <p className="mt-4 max-w-[36ch] text-[0.9375rem] leading-[1.65] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
+                      <p className="relative mt-4 max-w-[36ch] text-[0.9375rem] leading-[1.65] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
                         {v.body}
                       </p>
                     </div>
@@ -323,14 +429,19 @@ export default function CareersPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${c.name} - ${cc.label}. View opportunities (opens in a new tab).`}
-                      className="group relative flex h-full flex-col px-6 py-7 outline-none transition-colors duration-500 ease-editorial hover:bg-[color-mix(in_srgb,var(--brand)_4%,white)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_4%,white)] sm:px-8 sm:py-8"
+                      className="group relative flex h-full flex-col overflow-hidden px-6 py-7 outline-none transition-colors duration-500 ease-editorial hover:bg-[color-mix(in_srgb,var(--brand)_4%,white)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_4%,white)] sm:px-8 sm:py-8"
                       style={{ '--brand': c.primaryColor } as React.CSSProperties}
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
                       />
-                      <div className="flex h-12 items-center justify-between gap-4">
+                      {/* a pool of the brand's own colour, top right, on hover */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_22%,transparent),color-mix(in_srgb,var(--brand)_6%,transparent)_55%,transparent)] opacity-0 transition-opacity duration-700 ease-editorial group-hover:opacity-100 group-focus-visible:opacity-100"
+                      />
+                      <div className="relative flex h-12 items-center justify-between gap-4">
                         {c.logo ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -354,23 +465,41 @@ export default function CareersPage() {
                       </div>
 
                       <h3 className="sr-only">{c.name}</h3>
-                      <span className="mt-6 block font-mono text-[0.625rem] uppercase tracking-meta text-muted">
+                      <span className="relative mt-6 block font-mono text-[0.625rem] uppercase tracking-meta text-muted">
                         {cc.label}
                       </span>
-                      <p className="mt-2.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
+                      {/* the brand's one-line mission, as its headline */}
+                      <p className="relative mt-3 font-serif text-[1.375rem] font-normal leading-snug tracking-tight text-ink">
+                        {c.mission}
+                      </p>
+                      <p className="relative mt-2.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
                         {c.description}
                       </p>
+                      <div className="relative mt-5 flex flex-wrap gap-1.5">
+                        {c.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-line bg-white/70 px-2.5 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted transition-colors duration-500 ease-editorial group-hover:border-[color-mix(in_srgb,var(--brand)_35%,white)] group-hover:text-ink/75"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
 
-                      <div className="mt-auto flex items-center justify-between gap-6 pt-6">
+                      <div className="relative mt-auto pt-6">
+                      <div className="flex items-center justify-between gap-6 border-t border-line pt-5">
                         <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted/70">
                           {c.founded ? `Est. ${c.founded}` : c.status ?? 'In development'}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-ink/70 transition-colors duration-500 ease-editorial group-hover:text-[var(--brand)]">
+                        <span className="inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-ink/75 transition-colors duration-500 ease-editorial group-hover:text-[var(--brand)]">
                           View opportunities
-                          <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                            &#8599;
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-white text-ink transition-[background-color,border-color,color] duration-500 ease-editorial group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
+                            <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-px group-hover:translate-x-px">
+                              &#8599;
+                            </span>
                           </span>
                         </span>
+                      </div>
                       </div>
                     </a>
                   </Reveal>
@@ -458,9 +587,24 @@ export default function CareersPage() {
               // narrow column: the 12-col split left an orphaned half-row of
               // whitespace whenever there was nothing to list.
               <Reveal delay={0.12}>
-                <div className="border border-line border-t-2 border-t-accent bg-[#F6F6FA] px-7 py-8 sm:px-9 sm:py-9">
+                <div className="relative overflow-hidden border border-line bg-[#F7F7FB]">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-accent" />
+                  {/* soft indigo pool, top right */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.16),rgba(79,70,255,0.05)_55%,transparent)]"
+                  />
+                  <div className="relative px-7 py-8 sm:px-9 sm:py-9">
+                  {/* status: the talent pool is always open */}
+                  <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-meta text-accent">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                    </span>
+                    Talent pool open
+                  </span>
 
-                  <p className="font-serif text-[clamp(1.5rem,2.3vw,1.875rem)] font-light leading-[1.12] tracking-tightest text-ink">
+                  <p className="mt-5 font-serif text-[clamp(1.5rem,2.3vw,1.875rem)] font-light leading-[1.12] tracking-tightest text-ink">
                     No open roles right now.
                   </p>
 
@@ -493,6 +637,28 @@ export default function CareersPage() {
                       </span>
                     </Link>
                   </div>
+                  </div>
+
+                  {/* What the pool covers - figures come from the data */}
+                  <dl className="relative grid grid-cols-3 border-t border-line bg-white/60">
+                    {[
+                      [String(companies.length).padStart(2, '0'), 'Brands'],
+                      [String(careerIndex.length).padStart(2, '0'), 'Disciplines'],
+                      ['Rolling', 'Review'],
+                    ].map(([figure, label], i) => (
+                      <div
+                        key={label}
+                        className={`px-5 py-4 sm:px-7 sm:py-5 ${i > 0 ? 'border-l border-line' : ''}`}
+                      >
+                        <dt className="font-mono text-[0.5625rem] uppercase tracking-meta text-muted">
+                          {label}
+                        </dt>
+                        <dd className="mt-1.5 font-serif text-[1.5rem] font-light leading-none tracking-tight text-ink">
+                          {figure}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </Reveal>
             )}
