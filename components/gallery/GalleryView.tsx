@@ -218,7 +218,9 @@ function Slideshow({ onOpen }: { onOpen: (i: number) => void }) {
 
   return (
     <div
-      className="relative h-[26rem] overflow-hidden rounded-3xl bg-dark shadow-[0_40px_100px_-50px_rgba(15,17,24,0.7)] sm:h-[32rem] lg:h-[38rem]"
+      // Height is capped by the viewport (minus the sticky nav and a little
+      // air) so the whole slide fits on screen on shorter laptop displays.
+      className="relative h-[min(26rem,calc(100svh-6.5rem))] min-h-[18rem] overflow-hidden rounded-3xl bg-dark shadow-[0_40px_100px_-50px_rgba(15,17,24,0.7)] sm:h-[min(32rem,calc(100svh-6.5rem))] lg:h-[min(38rem,calc(100svh-6.5rem))]"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
       onFocus={() => (paused.current = true)}
