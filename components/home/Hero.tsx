@@ -40,7 +40,7 @@ export default function Hero() {
       {/* The left track is capped to the headline's own measure rather than
           taking a 1.1fr share: a fractional track left a band of dead space
           between the copy's ragged edge and the orbit. */}
-      <div className="shell relative grid min-h-[72svh] items-center gap-8 pb-8 pt-24 lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pt-24">
+      <div className="shell relative grid min-h-[72svh] items-center gap-8 pb-8 pt-24 lg:min-h-[100svh] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pt-24">
         <div className="max-w-2xl">
           <TextReveal
             as="h1"
