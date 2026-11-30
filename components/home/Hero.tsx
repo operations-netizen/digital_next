@@ -43,15 +43,11 @@ export default function Hero() {
           between the copy's ragged edge and the orbit. */}
       <div className="shell relative grid min-h-[72svh] items-center gap-8 pb-8 pt-24 lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pt-24">
         <div className="max-w-2xl">
-          <motion.div {...fade(0.05)}>
-            <Eyebrow>A technology holding company</Eyebrow>
-          </motion.div>
-
           <TextReveal
             as="h1"
             trigger="mount"
-            className="display mt-8 text-[clamp(2.5rem,5vw,5rem)]"
-            delay={0.12}
+            className="display text-[clamp(2.5rem,5vw,5rem)]"
+            delay={0.05}
             lines={[
               <>Building the</>,
               <>
@@ -61,8 +57,13 @@ export default function Hero() {
             ]}
           />
 
+          {/* Label sits under the headline, introducing the copy below it */}
+          <motion.div className="mt-8" {...fade(0.6)}>
+            <Eyebrow>A technology holding company</Eyebrow>
+          </motion.div>
+
           <motion.p
-            className="mt-8 max-w-[34rem] text-base leading-[1.7] text-muted sm:text-lg"
+            className="mt-6 max-w-[34rem] text-base leading-[1.7] text-muted sm:text-lg"
             {...fade(0.7)}
           >
             We build and scale exceptional internet businesses across AI, SaaS,
