@@ -4,7 +4,6 @@ import WhoWeAre from '@/components/home/WhoWeAre'
 import Portfolio from '@/components/home/Portfolio'
 import Philosophy from '@/components/home/Philosophy'
 import ClosingThought from '@/components/home/ClosingThought'
-import AnimatedDivider from '@/components/ui/AnimatedDivider'
 import JsonLd from '@/components/seo/JsonLd'
 import { companies } from '@/lib/companies'
 import { CONTACT_EMAIL } from '@/lib/site'
@@ -60,7 +59,6 @@ export default function Home() {
       <JsonLd data={website} />
       <Hero />
       <StatsStrip />
-      <AnimatedDivider />
       {/* WhoWeAre closes on a full-bleed dark band - that is the seam. */}
       <WhoWeAre />
       <Portfolio />
