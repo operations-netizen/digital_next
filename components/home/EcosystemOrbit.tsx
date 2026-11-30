@@ -218,7 +218,7 @@ export default function EcosystemOrbit() {
                     // once there is room for it.
                     // Logo cards (the same language as the platform stage
                     // further down): white, rounded, lifted on a soft shadow.
-                    'flex h-12 w-24 items-center justify-center rounded-xl border bg-[linear-gradient(180deg,#FFFFFF,#F3F3F8)] outline-none transition-all duration-300 ease-editorial focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg xs:h-14 xs:w-28 sm:h-16 sm:w-32 md:h-[3.75rem] md:w-[8rem]',
+                    'flex h-10 w-20 items-center justify-center rounded-xl border bg-[linear-gradient(180deg,#FFFFFF,#F3F3F8)] outline-none transition-all duration-300 ease-editorial focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg xs:h-11 xs:w-24 sm:h-12 sm:w-[6.5rem] md:h-[3.25rem] md:w-28',
                     isActive
                       ? 'scale-[1.08] border-accent shadow-[0_24px_56px_-14px_rgba(79,70,255,0.55)]'
                       : 'border-ink/[0.08] shadow-[0_22px_48px_-16px_rgba(17,17,17,0.38)] hover:border-accent/60',
@@ -239,8 +239,8 @@ export default function EcosystemOrbit() {
                         // Square mark vs wordmarks: different caps so they
                         // read at the same optical size inside the circle.
                         n.id === 'digital-web-solutions'
-                          ? 'max-h-9 max-w-[4.5rem] sm:max-h-10 sm:max-w-[5.5rem] md:max-h-11 md:max-w-[5.5rem]'
-                          : 'max-h-5 max-w-[4.5rem] sm:max-h-6 sm:max-w-[5.5rem] md:max-h-6 md:max-w-[6rem]',
+                          ? 'max-h-7 max-w-[3.75rem] sm:max-h-8 sm:max-w-[4.5rem] md:max-h-9 md:max-w-[4.5rem]'
+                          : 'max-h-4 max-w-[3.75rem] sm:max-h-5 sm:max-w-[4.5rem] md:max-h-5 md:max-w-[5rem]',
                       ].join(' ')}
                     />
                   ) : (
@@ -300,7 +300,7 @@ export default function EcosystemOrbit() {
             exit={{ opacity: 0, scale: reduce ? 1 : 0.97, x: '-50%', y: '-50%' }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className={[
-              'absolute left-1/2 top-1/2 z-20 w-[17rem] max-w-[72%] overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#1B1D33_0%,#0F1118_70%)] p-5 text-left text-white shadow-[0_32px_80px_-22px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.1)] sm:p-6',
+              'absolute left-1/2 top-1/2 z-20 w-[14.5rem] max-w-[68%] overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#1B1D33_0%,#0F1118_70%)] p-4 text-left text-white shadow-[0_32px_80px_-22px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.1)] sm:p-5',
               // Room for the close affordance, which only exists on touch.
               selectedId !== null ? 'pt-10 sm:pt-10' : '',
             ].join(' ')}
@@ -339,7 +339,7 @@ export default function EcosystemOrbit() {
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full"
+              className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full"
               style={{
                 background: `radial-gradient(closest-side, ${active.primaryColor}66, ${active.primaryColor}1A 55%, transparent)`,
               }}
@@ -352,7 +352,7 @@ export default function EcosystemOrbit() {
               transition={{ delay: 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="relative flex items-center justify-between gap-3"
             >
-              <span className="flex h-10 items-center rounded-lg bg-white px-3">
+              <span className="flex h-8 items-center rounded-lg bg-white px-2.5">
                 {active.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -362,8 +362,8 @@ export default function EcosystemOrbit() {
                     height={active.logoHeight}
                     className={
                       active.id === 'digital-web-solutions'
-                        ? 'h-7 w-auto object-contain'
-                        : 'h-4 w-auto max-w-[5.5rem] object-contain'
+                        ? 'h-6 w-auto object-contain'
+                        : 'h-3.5 w-auto max-w-[4.75rem] object-contain'
                     }
                   />
                 ) : (
@@ -381,13 +381,13 @@ export default function EcosystemOrbit() {
               transition={{ delay: 0.16, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="relative"
             >
-              <h3 className="mt-4 font-serif text-xl font-light leading-tight tracking-tighter text-white sm:text-[1.375rem]">
+              <h3 className="mt-3 font-serif text-lg font-light leading-tight tracking-tighter text-white sm:text-xl">
                 {active.name}
               </h3>
               <span className="mt-1 block font-mono text-[0.5625rem] uppercase tracking-meta text-[#A5A1FF]">
                 {active.category}
               </span>
-              <p className="mt-3 text-[0.8125rem] leading-relaxed text-white/70">{active.mission}</p>
+              <p className="mt-2 text-xs leading-relaxed text-white/70">{active.mission}</p>
             </motion.div>
 
             {/* Meta + CTA */}
@@ -395,14 +395,14 @@ export default function EcosystemOrbit() {
               initial={reduce ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.24, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4"
+              className="relative mt-3 flex items-center justify-between gap-2.5 border-t border-white/10 pt-3"
             >
               {/* What it does, as quiet outlined tags */}
               <div className="flex flex-wrap gap-1.5">
                 {active.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-white/60"
+                    className="rounded-full border border-white/15 px-1.5 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-white/60"
                   >
                     {t}
                   </span>
@@ -412,7 +412,7 @@ export default function EcosystemOrbit() {
                 href={active.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/cta inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-medium text-ink outline-none transition-colors duration-300 ease-editorial hover:bg-[#E9E8FF] focus-visible:ring-2 focus-visible:ring-accent/60"
+                className="group/cta inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-medium text-ink outline-none transition-colors duration-300 ease-editorial hover:bg-[#E9E8FF] focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 Visit Brand
                 <span className="text-accent transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5">
