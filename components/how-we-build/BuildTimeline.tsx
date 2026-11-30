@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useReducedMotion } from '@/lib/motion'
 
 /**
@@ -9,7 +9,8 @@ import { useReducedMotion } from '@/lib/motion'
  * step through. It advances one card every few seconds on its own and
  * loops forward (the first stage comes back in from the right); previous /
  * next arrows and the dots give the reader control, and it pauses while
- * the pointer is over it. A thin
+ * the pointer is over it. Auto-advance only runs while the row is on
+ * screen, so a reader arriving at it starts from stage 01. A thin
  * spine runs beneath the cards with a node under each. Under reduced
  * motion it never auto-advances and steps without animation.
  */
@@ -127,7 +128,10 @@ export default function BuildTimeline() {
   const cycle: (Stage | null)[] = [...stages, null]
   const n = cycle.length
   const track = [...cycle, ...cycle]
+  const rootRef = useRef<HTMLDivElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
+  // Start the loop only once the row is meaningfully on screen.
+  const inView = useInView(rootRef, { amount: 0.4 })
   const cardRef = useRef<HTMLElement>(null)
   const [index, setIndex] = useState(0)
   const [instant, setInstant] = useState(false)
@@ -182,13 +186,14 @@ export default function BuildTimeline() {
   const current = ((index % n) + n) % n
 
   useEffect(() => {
-    if (reduce || paused) return
+    if (reduce || paused || !inView) return
     const t = setInterval(next, INTERVAL)
     return () => clearInterval(t)
-  }, [reduce, paused, index])
+  }, [reduce, paused, inView, index])
 
   return (
     <div
+      ref={rootRef}
       className="relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
