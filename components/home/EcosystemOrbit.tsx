@@ -234,7 +234,7 @@ export default function EcosystemOrbit() {
             exit={{ opacity: 0, scale: reduce ? 1 : 0.97, x: '-50%', y: '-50%' }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className={[
-              'absolute left-1/2 top-1/2 z-20 w-[15rem] max-w-[68%] rounded-2xl bg-bg p-5 text-center shadow-[0_24px_64px_-24px_rgba(17,17,17,0.28)] ring-1 ring-black/[0.05] sm:p-6 sm:text-left',
+              'absolute left-1/2 top-1/2 z-20 w-[15rem] max-w-[68%] rounded-2xl bg-dark p-5 text-center text-white shadow-[0_24px_64px_-24px_rgba(17,17,17,0.55)] ring-1 ring-white/[0.08] sm:p-6 sm:text-left',
               // Room for the close affordance, which only exists on touch.
               selectedId !== null ? 'pt-9 sm:pt-9' : '',
             ].join(' ')}
@@ -247,7 +247,7 @@ export default function EcosystemOrbit() {
                   setSelectedId(null)
                   setHoverId(null)
                 }}
-                className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-line/40 hover:text-ink"
+                className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-white/60 transition-colors duration-200 hover:bg-white/10 hover:text-white"
               >
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                   <path
@@ -260,21 +260,21 @@ export default function EcosystemOrbit() {
               </button>
             )}
 
-            <span className="block font-mono text-[0.5625rem] uppercase tracking-meta text-muted">
+            <span className="block font-mono text-[0.5625rem] uppercase tracking-meta text-white/55">
               {active.category}
             </span>
-            <h3 className="mt-2 font-serif text-xl font-light leading-tight tracking-tighter text-ink sm:text-2xl">
+            <h3 className="mt-2 font-serif text-xl font-light leading-tight tracking-tighter text-white sm:text-2xl">
               {active.name}
             </h3>
-            <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">{active.mission}</p>
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-white/70">{active.mission}</p>
             <a
               href={active.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/cta mt-3.5 inline-flex items-center gap-1.5 text-sm font-medium text-accent outline-none focus-visible:underline"
+              className="group/cta mt-3.5 inline-flex items-center gap-1.5 text-sm font-medium text-white outline-none focus-visible:underline"
             >
               Visit Brand
-              <span className="transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5">
+              <span className="text-[#A5A1FF] transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5">
                 &rarr;
               </span>
             </a>
