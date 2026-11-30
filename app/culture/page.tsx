@@ -169,10 +169,6 @@ export default function CulturePage() {
               {timeline.map((t, i) => (
                 <Reveal key={t.when} delay={(i % 4) * 0.06}>
                   <li className="relative border-t border-line pt-6">
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-0 h-px w-8 bg-accent"
-                    />
                     <span className="font-mono text-[0.625rem] uppercase tracking-meta text-muted/60">
                       {t.when}
                     </span>
@@ -213,7 +209,6 @@ export default function CulturePage() {
 
               <Reveal delay={0.12}>
                 <div className="flex items-baseline gap-3">
-                  <span aria-hidden="true" className="h-px w-6 bg-accent" />
                   <span className="font-mono text-[0.625rem] uppercase tracking-meta text-accent">
                     Things you&rsquo;ll hear often
                   </span>
@@ -434,7 +429,6 @@ export default function CulturePage() {
                           : ''
                     }`}
                   >
-                    <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent" />
                     <span className="font-serif text-xl tracking-tight text-ink sm:text-2xl">
                       {item}
                     </span>

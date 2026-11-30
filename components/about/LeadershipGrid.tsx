@@ -106,7 +106,6 @@ function TierLabel({ label }: { label: string }) {
   return (
     <Reveal>
       <div className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta">
-        <span aria-hidden="true" className="h-px w-6 bg-accent" />
         <span className="text-ink/70">{label}</span>
       </div>
     </Reveal>

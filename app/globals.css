@@ -83,12 +83,9 @@
   }
 
   /* Mono eyebrow with a leading accent tick */
+  /* Section labels: plain mono text, no leading rule (removed site-wide). */
   .eyebrow {
     @apply inline-flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta text-muted;
-  }
-  .eyebrow::before {
-    content: '';
-    @apply h-px w-8 shrink-0 bg-accent;
   }
 
   /* Serif display defaults */

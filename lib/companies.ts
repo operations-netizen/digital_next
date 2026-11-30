@@ -60,7 +60,7 @@ export const companies: Company[] = [
     logo: '/logos/digital-web-solutions.svg',
     logoWidth: 149,
     logoHeight: 74,
-    primaryColor: '#2563EB', // blue
+    primaryColor: '#F5B800', // DWS brand yellow
   },
   {
     id: 'rankwatch',

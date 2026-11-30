@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useReducedMotion } from '@/lib/motion'
 import { companies } from '@/lib/companies'
+import { withBase } from '@/lib/asset'
 
 const SPIN = 58 // seconds per revolution - calm, premium (~10% livelier)
 
@@ -106,17 +107,22 @@ export default function EcosystemOrbit() {
         setHoverId(null)
       }}
     >
-      {/* Soft ambient halo (very subtle - no hard gradient) */}
+      {/* Ambient halo under the orbit, and a soft indigo wash inside the
+          middle ring so the system has a centre of gravity */}
       <div
         aria-hidden="true"
-        className="absolute inset-[10%] rounded-full opacity-70"
-        style={{ boxShadow: '0 40px 130px -50px rgba(79,70,255,0.12)' }}
+        className="absolute inset-[8%] rounded-full"
+        style={{ boxShadow: '0 44px 140px -44px rgba(79,70,255,0.3)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.16),rgba(79,70,255,0.05)_58%,transparent)]"
       />
 
-      {/* Rings: softest outermost, firmer toward the center */}
-      <div className="absolute inset-0 rounded-full border border-line/45" />
-      <div className="absolute inset-[18%] rounded-full border border-line/70" />
-      <div className="absolute inset-[36%] rounded-full border border-line" />
+      {/* Rings: just two - the outer one in ink and an accent ring hugging
+          the hub - so the cards carry the composition. */}
+      <div className="absolute inset-0 rounded-full border border-ink/[0.12]" />
+      <div className="absolute inset-[36%] rounded-full border border-accent/40" />
 
       <div className="absolute inset-0" style={spinStyle()}>
         <svg
@@ -132,9 +138,31 @@ export default function EcosystemOrbit() {
               y1="50"
               x2={n.x}
               y2={n.y}
-              stroke={activeId === n.id ? '#4F46FF' : '#EAEAEA'}
-              strokeWidth={activeId === n.id ? 0.4 : 0.2}
-              className="transition-all duration-300"
+              stroke="#C9C6F0"
+              strokeWidth="0.25"
+            />
+          ))}
+          {/* Active spoke: draws itself from the hub out to the card */}
+          {nodes.map((n) => (
+            <line
+              key={`a-${n.id}`}
+              x1="50"
+              y1="50"
+              x2={n.x}
+              y2={n.y}
+              stroke="#4F46FF"
+              strokeWidth="0.45"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={activeId === n.id ? 0 : 1}
+              style={{
+                transition: reduce
+                  ? 'none'
+                  : activeId === n.id
+                    ? 'stroke-dashoffset 480ms cubic-bezier(0.16,1,0.3,1)'
+                    : 'stroke-dashoffset 220ms ease-out',
+              }}
             />
           ))}
         </svg>
@@ -160,6 +188,11 @@ export default function EcosystemOrbit() {
                       }
                 }
               >
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.55 + nodes.indexOf(n) * 0.12, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                >
                 <div style={spinStyle(true)}>
                 <button
                   type="button"
@@ -183,18 +216,41 @@ export default function EcosystemOrbit() {
                     // margin on viewports under ~368px (common Android
                     // widths), so the base size steps down and only grows
                     // once there is room for it.
-                    'flex h-12 w-12 items-center justify-center rounded-full border bg-bg outline-none transition-all duration-300 ease-editorial focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg xs:h-14 xs:w-14 sm:h-16 sm:w-16 md:h-[4.5rem] md:w-[4.5rem]',
+                    // Logo cards (the same language as the platform stage
+                    // further down): white, rounded, lifted on a soft shadow.
+                    'flex h-12 w-24 items-center justify-center rounded-xl border bg-[linear-gradient(180deg,#FFFFFF,#F3F3F8)] outline-none transition-all duration-300 ease-editorial focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg xs:h-14 xs:w-28 sm:h-16 sm:w-32 md:h-[3.75rem] md:w-[8rem]',
                     isActive
-                      ? 'scale-[1.1] border-accent text-accent shadow-[0_16px_44px_-16px_rgba(79,70,255,0.4)]'
-                      : 'border-line/80 text-ink shadow-[0_8px_28px_-18px_rgba(17,17,17,0.22)] hover:border-accent',
+                      ? 'scale-[1.08] border-accent shadow-[0_24px_56px_-14px_rgba(79,70,255,0.55)]'
+                      : 'border-ink/[0.08] shadow-[0_22px_48px_-16px_rgba(17,17,17,0.38)] hover:border-accent/60',
                     dim ? 'opacity-30' : 'opacity-100',
                   ].join(' ')}
                 >
-                  <span className="font-mono text-[0.6875rem] font-medium tracking-widest sm:text-xs">
-                    {n.ticker}
-                  </span>
+                  {n.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={withBase(n.logo)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={n.logoWidth}
+                      height={n.logoHeight}
+                      className={[
+                        'pointer-events-none w-auto object-contain',
+                        // Square mark vs wordmarks: different caps so they
+                        // read at the same optical size inside the circle.
+                        n.id === 'digital-web-solutions'
+                          ? 'max-h-9 max-w-[4.5rem] sm:max-h-10 sm:max-w-[5.5rem] md:max-h-11 md:max-w-[5.5rem]'
+                          : 'max-h-5 max-w-[4.5rem] sm:max-h-6 sm:max-w-[5.5rem] md:max-h-6 md:max-w-[6rem]',
+                      ].join(' ')}
+                    />
+                  ) : (
+                    <span className="font-mono text-[0.6875rem] font-medium tracking-widest sm:text-xs">
+                      {n.ticker}
+                    </span>
+                  )}
                 </button>
                 </div>
+                </motion.div>
               </div>
             </div>
           )
@@ -210,16 +266,26 @@ export default function EcosystemOrbit() {
         ].join(' ')}
         aria-hidden={active ? 'true' : undefined}
       >
-        <div className="relative flex h-28 w-28 items-center justify-center rounded-full bg-ink text-bg shadow-[0_20px_50px_-26px_rgba(17,17,17,0.45)] sm:h-32 sm:w-32">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="relative flex h-28 w-28 items-center justify-center rounded-full bg-[linear-gradient(180deg,#6A62FF,#4F46FF)] text-white shadow-[0_32px_80px_-20px_rgba(79,70,255,0.75),0_12px_30px_-12px_rgba(17,17,17,0.35)] sm:h-32 sm:w-32 md:h-36 md:w-36">
+          <span aria-hidden="true" className="absolute -inset-2.5 rounded-full border border-accent/35" />
           {!reduce && (
-            <span className="absolute inset-0 animate-pulse rounded-full ring-1 ring-accent/40" />
+            <span className="absolute -inset-2.5 animate-pulse rounded-full ring-1 ring-accent/45" />
           )}
-          <span className="text-center font-serif text-[0.95rem] font-light leading-tight tracking-tight">
-            Digital
-            <br />
-            Next
-          </span>
-        </div>
+          {/* top-edge highlight for a touch of bevel */}
+          <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.22),transparent_45%)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={withBase('/logo-dn.png')}
+            alt="Digital Next"
+            width={565}
+            height={120}
+            className="relative h-auto w-[5.25rem] [filter:brightness(0)_invert(1)] sm:w-[5.75rem] md:w-[6.25rem]"
+          />
+        </motion.div>
       </div>
 
       <AnimatePresence>
@@ -234,9 +300,9 @@ export default function EcosystemOrbit() {
             exit={{ opacity: 0, scale: reduce ? 1 : 0.97, x: '-50%', y: '-50%' }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className={[
-              'absolute left-1/2 top-1/2 z-20 w-[15rem] max-w-[68%] rounded-2xl bg-dark p-5 text-center text-white shadow-[0_24px_64px_-24px_rgba(17,17,17,0.55)] ring-1 ring-white/[0.08] sm:p-6 sm:text-left',
+              'absolute left-1/2 top-1/2 z-20 w-[17rem] max-w-[72%] overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#1B1D33_0%,#0F1118_70%)] p-5 text-left text-white shadow-[0_32px_80px_-22px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.1)] sm:p-6',
               // Room for the close affordance, which only exists on touch.
-              selectedId !== null ? 'pt-9 sm:pt-9' : '',
+              selectedId !== null ? 'pt-10 sm:pt-10' : '',
             ].join(' ')}
           >
             {selectedId !== null && (
@@ -260,24 +326,100 @@ export default function EcosystemOrbit() {
               </button>
             )}
 
-            <span className="block font-mono text-[0.5625rem] uppercase tracking-meta text-white/55">
-              {active.category}
-            </span>
-            <h3 className="mt-2 font-serif text-xl font-light leading-tight tracking-tighter text-white sm:text-2xl">
-              {active.name}
-            </h3>
-            <p className="mt-2 text-[0.8125rem] leading-relaxed text-white/70">{active.mission}</p>
-            <a
-              href={active.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/cta mt-3.5 inline-flex items-center gap-1.5 text-sm font-medium text-white outline-none focus-visible:underline"
+            {/* Brand-colour rule drawing across the top edge, and a pool of
+                the same colour in the top-right corner, so each card is
+                tinted by its own brand (indigo stays for the group). */}
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left"
+              style={{ background: active.primaryColor }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full"
+              style={{
+                background: `radial-gradient(closest-side, ${active.primaryColor}66, ${active.primaryColor}1A 55%, transparent)`,
+              }}
+            />
+
+            {/* Logo chip + founded */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative flex items-center justify-between gap-3"
             >
-              Visit Brand
-              <span className="text-[#A5A1FF] transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5">
-                &rarr;
+              <span className="flex h-10 items-center rounded-lg bg-white px-3">
+                {active.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={withBase(active.logo)}
+                    alt=""
+                    width={active.logoWidth}
+                    height={active.logoHeight}
+                    className={
+                      active.id === 'digital-web-solutions'
+                        ? 'h-7 w-auto object-contain'
+                        : 'h-4 w-auto max-w-[5.5rem] object-contain'
+                    }
+                  />
+                ) : (
+                  <span className="font-serif text-sm text-ink">{active.name}</span>
+                )}
               </span>
-            </a>
+              <span className="font-mono text-[0.5625rem] uppercase tracking-meta text-white/45">
+                {active.founded ? `Est. ${active.founded}` : active.status}
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.16, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative"
+            >
+              <h3 className="mt-4 font-serif text-xl font-light leading-tight tracking-tighter text-white sm:text-[1.375rem]">
+                {active.name}
+              </h3>
+              <span className="mt-1 block font-mono text-[0.5625rem] uppercase tracking-meta text-[#A5A1FF]">
+                {active.category}
+              </span>
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-white/70">{active.mission}</p>
+            </motion.div>
+
+            {/* Meta + CTA */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.24, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4"
+            >
+              {/* What it does, as quiet outlined tags */}
+              <div className="flex flex-wrap gap-1.5">
+                {active.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-white/60"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/cta inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-medium text-ink outline-none transition-colors duration-300 ease-editorial hover:bg-[#E9E8FF] focus-visible:ring-2 focus-visible:ring-accent/60"
+              >
+                Visit Brand
+                <span className="text-accent transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5">
+                  &rarr;
+                </span>
+              </a>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

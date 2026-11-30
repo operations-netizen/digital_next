@@ -226,7 +226,6 @@ export default function AboutPage() {
                   patience to go further.&rdquo;
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
-                  <span aria-hidden="true" className="h-px w-8 bg-accent" />
                   <span>
                     <span className="block font-serif text-lg leading-tight text-ink">
                       {founder.name}

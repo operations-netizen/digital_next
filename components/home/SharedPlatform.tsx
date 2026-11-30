@@ -111,7 +111,6 @@ export default function SharedPlatform() {
       <Reveal>
         <div className="flex flex-col gap-1 border-b border-r border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta text-muted">
-            <span aria-hidden="true" className="h-px w-6 bg-accent" />
             Shared resources · Independent execution
           </span>
           <span className="font-mono text-[0.6875rem] uppercase tracking-meta text-accent">

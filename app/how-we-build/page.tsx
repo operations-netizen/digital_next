@@ -398,7 +398,6 @@ export default function HowWeBuildPage() {
                 className="border-t-2 border-accent bg-[#F6F6FA] px-7 py-9 sm:px-10 sm:py-10 lg:border-l-2 lg:border-t-0 lg:px-12 lg:py-12"
               >
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-6 bg-accent" />
                   <span className="font-mono text-[0.6875rem] uppercase tracking-meta text-accent">
                     We always support
                   </span>
