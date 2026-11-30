@@ -100,7 +100,7 @@ export default function EcosystemOrbit() {
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto aspect-square w-full max-w-[33.75rem]"
+      className="relative mx-auto aspect-square w-full max-w-[33.75rem] lg:max-w-[min(31rem,calc(100svh-11rem))]"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => {
         setHovering(false)
