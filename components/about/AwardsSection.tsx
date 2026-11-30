@@ -1,4 +1,3 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import { awards } from '@/lib/about'
 
@@ -14,8 +13,7 @@ export default function AwardsSection() {
       <div className="shell">
         <div className="border-t border-line pt-8 sm:pt-10">
           <Reveal>
-            <Eyebrow>Recognition</Eyebrow>
-            <h2 className="display mt-6 max-w-[16ch] text-statement">
+            <h2 className="display max-w-[16ch] text-statement">
               Work that&rsquo;s been{' '}
               <em className="italic text-accent">noticed</em>.
             </h2>

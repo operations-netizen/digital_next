@@ -1,4 +1,3 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import { cookiesSummary, cookiesConfig } from '@/lib/cookies'
 import CopyEmail from '@/components/privacy/CopyEmail'
 
@@ -8,8 +7,7 @@ export default function CookiesSummary() {
     <section className="py-12 sm:py-16">
       <div className="shell">
         <div className="border-t border-line pt-10 sm:pt-12">
-          <Eyebrow>Summary</Eyebrow>
-          <div className="mt-8 max-w-[55rem]">
+          <div className="max-w-[55rem]">
             {cookiesSummary.map((row) => (
               <div
                 key={row.label}

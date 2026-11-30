@@ -1,6 +1,5 @@
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 import InsightHero from '@/components/insights/InsightHero'
@@ -42,9 +41,6 @@ export default function InsightsPage() {
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <div className="shell">
           <div>
-            <Reveal>
-              <Eyebrow>Featured essay</Eyebrow>
-            </Reveal>
             <div className="mt-12 sm:mt-16">
               <FeaturedInsight insight={featuredInsight} />
             </div>
@@ -56,10 +52,7 @@ export default function InsightsPage() {
       <section id="latest-writing" className="py-16 sm:py-24 lg:py-28">
         <div className="shell">
           <div className="border-t border-line pt-12 sm:pt-16">
-            <Reveal>
-              <Eyebrow>Selected writing</Eyebrow>
-            </Reveal>
-            <div className="mt-8 sm:mt-12">
+            <div className="sm:mt-12">
               {list.map((insight, i) => (
                 <InsightRow
                   key={insight.slug}
@@ -77,9 +70,6 @@ export default function InsightsPage() {
       <section data-nav-dark className="bg-dark py-28 text-white sm:py-36 lg:py-44">
         <div className="shell">
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-3">
-              <Eyebrow tone="light">Why we write</Eyebrow>
-            </Reveal>
             <div className="lg:col-span-8 lg:col-start-5">
               <TextReveal
                 as="p"
@@ -117,9 +107,6 @@ export default function InsightsPage() {
       <section className="py-20 sm:py-28 lg:py-32">
         <div className="shell">
           <div className="border-t border-line pt-12 sm:pt-16">
-            <Reveal>
-              <Eyebrow>Topics</Eyebrow>
-            </Reveal>
             <div className="mt-10 sm:mt-12">
               <TopicIndex />
             </div>
@@ -138,10 +125,7 @@ export default function InsightsPage() {
       <section className="py-20 sm:py-24 lg:py-28">
         <div className="shell">
           <div className="border-t border-line pt-12 sm:pt-16">
-            <Reveal>
-              <Eyebrow>Continue exploring</Eyebrow>
-            </Reveal>
-            <div className="mt-8 flex flex-col gap-x-16 gap-y-4 sm:flex-row sm:flex-wrap">
+            <div className="flex flex-col gap-x-16 gap-y-4 sm:flex-row sm:flex-wrap">
               {continueExploring.map((l, i) => (
                 <Reveal key={l.href} delay={i * 0.06}>
                   <Link

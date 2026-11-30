@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion'
 import { useReducedMotion } from '@/lib/motion'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import EcosystemConstellation from './EcosystemConstellation'
 import StageVisual from './StageVisual'
@@ -86,8 +85,7 @@ export default function Philosophy() {
         <div className="grid items-center gap-10 md:grid-cols-[1fr_minmax(0,42%)] md:gap-12 lg:gap-16">
           <div>
             <Reveal>
-              <Eyebrow tone="light">How we operate</Eyebrow>
-              <h2 className="display mt-6 max-w-[18ch] text-statement text-white">
+              <h2 className="display max-w-[18ch] text-statement text-white">
                 We find, build, and scale
                 <span aria-hidden="true">-</span>with{' '}
                 <em className="italic text-accent">patience</em>.

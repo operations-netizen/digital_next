@@ -1,20 +1,17 @@
 'use client'
 
-import { useRef, useState, type ReactNode } from 'react'
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { motion } from 'framer-motion'
 import { useReducedMotion } from '@/lib/motion'
 
 /**
- * How Every Company Is Built - a horizontal editorial timeline.
- * A thin baseline runs through seven stages; a blue accent line draws
- * itself across as the section scrolls through the viewport. On mobile
- * it becomes a vertical spine. Reduced-motion renders it fully drawn.
+ * How Every Company Is Built - the seven stages as a row of cards you can
+ * step through. It advances one card every few seconds on its own and
+ * loops forward (the first stage comes back in from the right); previous /
+ * next arrows and the dots give the reader control, and it pauses while
+ * the pointer is over it. A thin
+ * spine runs beneath the cards with a node under each. Under reduced
+ * motion it never auto-advances and steps without animation.
  */
 
 type Stage = {
@@ -110,157 +107,201 @@ function Glyph({ children }: { children: ReactNode }) {
       strokeWidth={1.25}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-6 w-6 text-ink/70 transition-colors duration-[600ms] ease-editorial group-hover:text-accent"
+      className="h-5 w-5"
     >
       {children}
     </svg>
   )
 }
 
+const INTERVAL = 3000
+const EASE = [0.22, 1, 0.36, 1] as const
+
 export default function BuildTimeline() {
   const reduce = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 75%', 'end 55%'],
-  })
-  const raw = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.001 })
-  const scaleX = useTransform(raw, [0, 1], [0, 1])
-  const scaleY = useTransform(raw, [0, 1], [0, 1])
+  // Each cycle is the seven stages plus a dark closing card, so the loop
+  // reads as a sequence that ends and begins again rather than running on.
+  // The cycle is laid twice so the row can always move forward: once the
+  // first copy has scrolled out, the position snaps back by one copy (which
+  // looks identical) and the loop continues from the right.
+  const cycle: (Stage | null)[] = [...stages, null]
+  const n = cycle.length
+  const track = [...cycle, ...cycle]
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLElement>(null)
+  const [index, setIndex] = useState(0)
+  const [instant, setInstant] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [step, setStep] = useState(0) // one card's width + gap, in px
 
-  // Nodes fill with the accent once the drawing line reaches them. The line
-  // is scaled by `raw`, so a node is reached when raw >= its centre's
-  // fraction along the spine (x on desktop, y on the vertical mobile spine).
-  const hRef = useRef<HTMLDivElement>(null)
-  const vRef = useRef<HTMLDivElement>(null)
-  const hNodes = useRef<(HTMLSpanElement | null)[]>([])
-  const vNodes = useRef<(HTMLSpanElement | null)[]>([])
-  const [reached, setReached] = useState(0)
-  useMotionValueEvent(raw, 'change', (v) => {
-    const horizontal = !!hRef.current?.offsetParent
-    const box = (horizontal ? hRef : vRef).current?.getBoundingClientRect()
-    if (!box) return
-    const nodes = horizontal ? hNodes.current : vNodes.current
-    let n = 0
-    for (const el of nodes) {
-      if (!el) continue
-      const r = el.getBoundingClientRect()
-      const frac = horizontal
-        ? (r.left + r.width / 2 - box.left) / box.width
-        : (r.top + r.height / 2 - box.top - 8) / (box.height - 8)
-      if (v >= frac - 0.002) n++
+  useEffect(() => {
+    const measure = () => {
+      const card = cardRef.current
+      if (!card) return
+      const li = card.parentElement!
+      const gapRaw = parseFloat(getComputedStyle(li.parentElement!).columnGap)
+      const gap = Number.isFinite(gapRaw) ? gapRaw : 0
+      const w = card.getBoundingClientRect().width + gap
+      if (Number.isFinite(w) && w > 0) setStep(w)
     }
-    setReached(n) // React skips the render when n is unchanged
-  })
-  const lit = (i: number) => reduce || i < reached
-  const nodeTone = (i: number) =>
-    lit(i) ? 'border-accent bg-accent' : 'border-ink bg-bg'
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+
+  const next = () => {
+    setInstant(false)
+    setIndex((i) => i + 1)
+  }
+  const prev = () => {
+    if (index <= 0) {
+      // jump to the identical position one copy along, then slide back one
+      setInstant(true)
+      setIndex(n)
+      requestAnimationFrame(() => {
+        setInstant(false)
+        setIndex(n - 1)
+      })
+    } else {
+      setInstant(false)
+      setIndex((i) => i - 1)
+    }
+  }
+  const goTo = (i: number) => {
+    setInstant(false)
+    setIndex(i)
+  }
+  // After sliding into the second copy, snap back silently to the first
+  const onSettled = () => {
+    if (index >= n) {
+      setInstant(true)
+      setIndex(index - n)
+      requestAnimationFrame(() => setInstant(false))
+    }
+  }
+  const current = ((index % n) + n) % n
+
+  useEffect(() => {
+    if (reduce || paused) return
+    const t = setInterval(next, INTERVAL)
+    return () => clearInterval(t)
+  }, [reduce, paused, index])
 
   return (
-    <div ref={ref}>
-      {/* Desktop - horizontal spine */}
-      <div ref={hRef} className="relative hidden lg:block">
-        {/* baseline */}
-        <span
-          aria-hidden="true"
-          className="absolute left-0 right-0 top-[3.625rem] h-[0.125rem] -translate-y-1/2 bg-line"
-        />
-        {/* drawing accent */}
-        <motion.span
-          aria-hidden="true"
-          className="absolute left-0 right-0 top-[3.625rem] h-[0.125rem] origin-left -translate-y-1/2 bg-accent"
-          style={reduce ? { scaleX: 1 } : { scaleX }}
-        />
-
-        <ol className="relative grid grid-cols-7 gap-x-2">
-          {stages.map((st, i) => (
-            <li
-              key={st.no}
-              className="group px-3 first:pl-0 last:pr-0"
+    <div
+      className="relative"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Controls: previous / next, and a dot per stage */}
+      <div className="mb-6 flex items-center justify-between">
+        <div role="tablist" aria-label="Stages" className="flex items-center gap-2">
+          {stages.map((st, i) => {
+            const on = i === current
+            return (
+              <button
+                key={st.no}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-label={st.title}
+                onClick={() => goTo(i)}
+                className="group flex h-6 items-center outline-none"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-[width,background-color] duration-[400ms] ease-editorial group-focus-visible:ring-2 group-focus-visible:ring-accent/50 ${
+                    on ? 'w-7 bg-accent' : 'w-1.5 bg-ink/20 group-hover:bg-ink/50'
+                  }`}
+                />
+              </button>
+            )
+          })}
+        </div>
+        <div className="flex items-center gap-2">
+          {[
+            { label: 'Previous stage', onClick: prev, glyph: 'M15 5l-7 7 7 7' },
+            { label: 'Next stage', onClick: next, glyph: 'M9 5l7 7-7 7' },
+          ].map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-label={b.label}
+              onClick={b.onClick}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink outline-none transition-[background-color,border-color,color] duration-300 ease-editorial hover:border-ink hover:bg-ink hover:text-white focus-visible:ring-2 focus-visible:ring-accent/50"
             >
-              {/* h-full + flex-1 below: every step's panel runs to the
-                  height of the tallest step (grid rows stretch the <li>). */}
-              <div className="flex h-full flex-col items-start">
-                <Glyph>{st.icon}</Glyph>
-                {/* node - its centre sits exactly on the spine
-                    (1.5rem glyph + 1.71875rem gap + half of 0.8125rem = 3.625rem) */}
-                <span className="relative mt-[1.71875rem] flex h-[0.8125rem] items-center">
-                  <span
-                    ref={(el) => {
-                      hNodes.current[i] = el
-                    }}
-                    className={`h-[0.625rem] w-[0.625rem] rounded-full border transition-colors duration-[400ms] ease-editorial ${nodeTone(i)}`}
-                  />
-                </span>
-                {/* Text block. Hover is a soft lift: a flat tinted panel
-                    (no shadow, no radius) rises 0.25rem, the index + title
-                    turn accent and the body darkens. Bleeds 0.75rem each side
-                    so the text keeps its alignment. */}
-                <div className="relative -mx-3 mt-4 flex-1 self-stretch px-3 pb-6 pt-4 transition-transform duration-[500ms] ease-editorial group-hover:-translate-y-1">
-                  {/* Soft accent glow spilling past the panel; fades to fully
-                      transparent inside its own box (closest-side), so there
-                      is never a hard edge. Sits under the tint, so it reads
-                      as a halo around the lifted panel. */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-x-8 -inset-y-10 bg-[radial-gradient(closest-side,rgba(79,70,255,0.16),rgba(79,70,255,0.05)_60%,transparent)] opacity-0 transition-opacity duration-[600ms] ease-editorial group-hover:opacity-100"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[#F6F6FA] opacity-0 transition-opacity duration-[600ms] ease-editorial group-hover:opacity-100"
-                  />
-                  <span className="relative block font-mono text-[0.625rem] uppercase tracking-meta text-accent/70 transition-colors duration-[600ms] ease-editorial group-hover:text-accent">
-                    {st.no}
-                  </span>
-                  <h3 className="relative mt-3 font-serif text-[1.4rem] leading-[1.15] tracking-tight text-ink transition-colors duration-[600ms] ease-editorial group-hover:text-accent">
-                    {st.title}
-                  </h3>
-                  <p className="relative mt-4 max-w-[24ch] text-[0.9375rem] leading-[1.65] text-muted transition-colors duration-[600ms] ease-editorial group-hover:text-ink/80">
-                    {st.body}
-                  </p>
-                </div>
-              </div>
-            </li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d={b.glyph} />
+              </svg>
+            </button>
           ))}
-        </ol>
+        </div>
       </div>
 
-      {/* Mobile / tablet - vertical spine */}
-      <div ref={vRef} className="relative lg:hidden">
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 left-[0.375rem] top-2 w-[0.125rem] bg-line"
-        />
-        <motion.span
-          aria-hidden="true"
-          className="absolute left-[0.375rem] top-2 w-[0.125rem] origin-top bg-accent"
-          style={reduce ? { scaleY: 1, bottom: 0 } : { scaleY, bottom: 0 }}
-        />
-        <ol className="space-y-12">
-          {stages.map((st, i) => (
-            <li key={st.no} className="group relative pl-10">
-              <span
-                ref={(el) => {
-                  vNodes.current[i] = el
-                }}
-                className={`absolute left-[0.125rem] top-1.5 h-[0.5625rem] w-[0.5625rem] rounded-full border transition-colors duration-[400ms] ease-editorial ${nodeTone(i)}`}
-              />
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[0.625rem] uppercase tracking-meta text-accent/70">
-                  {st.no}
-                </span>
-                <Glyph>{st.icon}</Glyph>
-              </div>
-              <h3 className="mt-2 font-serif text-2xl leading-tight tracking-tight text-ink">
-                {st.title}
-              </h3>
-              <p className="mt-2 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
-                {st.body}
-              </p>
+      <div ref={viewportRef} className="overflow-hidden pb-6 pt-2">
+        <motion.ol
+          className="flex gap-5 sm:gap-6"
+          animate={{ x: -index * step }}
+          transition={reduce || instant ? { duration: 0 } : { duration: 0.7, ease: EASE }}
+          onAnimationComplete={onSettled}
+        >
+          {track.map((st, i) =>
+            st === null ? (
+              <li key={`cap-${i}`} aria-hidden={i >= n ? 'true' : undefined} className="relative shrink-0">
+                {/* closing card: the cycle's end, on the dark + indigo ground */}
+                <article className="relative flex h-full w-[18rem] flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#1B1D33_0%,#0F1118_70%)] p-7 text-white shadow-[0_24px_60px_-30px_rgba(15,17,24,0.6)] sm:w-[21rem] sm:p-8">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-accent" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-14 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.5),rgba(79,70,255,0.12)_55%,transparent)]"
+                  />
+                  <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-[#A5A1FF]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+                      <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" />
+                    </svg>
+                  </span>
+                  <div className="relative">
+                    <h3 className="font-serif text-[1.625rem] font-light leading-tight tracking-tight sm:text-[1.75rem]">
+                      Then it begins <em className="italic text-[#C9C6FF]">again</em>.
+                    </h3>
+                    <p className="mt-3 text-[0.9375rem] leading-[1.65] text-white/60">
+                      Every brand in the group travels the same path.
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ) : (
+            <li key={`${st.no}-${i}`} aria-hidden={i >= n ? 'true' : undefined} className="relative shrink-0">
+              <article
+                ref={i === 0 ? cardRef : undefined}
+                className="relative flex h-full w-[18rem] flex-col overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-[0_24px_60px_-34px_rgba(17,17,17,0.3)] transition-[transform,box-shadow] duration-[500ms] ease-editorial hover:-translate-y-1 hover:shadow-[0_30px_70px_-30px_rgba(17,17,17,0.4)] sm:w-[21rem] sm:p-8"
+              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-accent" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.18),rgba(79,70,255,0.05)_55%,transparent)]"
+                />
+                <div className="relative flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-[0_12px_30px_-10px_rgba(79,70,255,0.7)]">
+                    <Glyph>{st.icon}</Glyph>
+                  </span>
+                  <span className="font-mono text-[0.625rem] uppercase tracking-meta text-accent">
+                    Step {st.no}
+                  </span>
+                </div>
+                <h3 className="relative mt-7 font-serif text-[1.625rem] font-normal leading-tight tracking-tight text-ink sm:text-[1.75rem]">
+                  {st.title}
+                </h3>
+                <p className="relative mt-3 text-[0.9375rem] leading-[1.65] text-muted">{st.body}</p>
+              </article>
+              {/* node on the spine */}
+              <span aria-hidden="true" className="absolute -bottom-6 left-8 h-2 w-2 translate-y-1/2 rounded-full bg-accent" />
             </li>
-          ))}
-        </ol>
+            ),
+          )}
+        </motion.ol>
       </div>
+      {/* spine under the cards */}
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-accent/40" />
     </div>
   )
 }

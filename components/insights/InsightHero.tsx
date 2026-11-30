@@ -1,19 +1,15 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 
 /** Editorial masthead - title-led, no statistics, generous whitespace. */
 export default function InsightHero() {
   return (
-    <section className="pt-28 pb-16 sm:pt-32 sm:pb-16 lg:pt-28 lg:pb-16">
+    <section className="pt-28 pb-16 sm:pt-32 sm:pb-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-16">
       <div className="shell">
-        <Reveal>
-          <Eyebrow>Insights</Eyebrow>
-        </Reveal>
         <TextReveal
           as="h1"
           trigger="mount"
-          className="display mt-8 max-w-[15ch] text-hero"
+          className="display max-w-[15ch] text-hero"
           lines={[
             <>Ideas for building</>,
             <>

@@ -1,4 +1,3 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import { cookiesConfig } from '@/lib/cookies'
 import { Ph } from '@/components/privacy/prose'
 
@@ -7,8 +6,7 @@ export default function CookiesHero() {
   return (
     <section className="pt-28 pb-10 sm:pt-32 sm:pb-14 lg:pt-28">
       <div className="shell">
-        <Eyebrow>Legal</Eyebrow>
-        <h1 className="display mt-6 text-[clamp(2.5rem,5vw,4rem)] leading-[1.05]">
+        <h1 className="display text-[clamp(2.5rem,5vw,4rem)] leading-[1.05]">
           Cookies Policy
         </h1>
         <p className="mt-8 max-w-[62ch] text-[1.0625rem] leading-[1.8] text-muted sm:text-[1.125rem]">

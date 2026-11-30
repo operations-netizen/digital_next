@@ -20,6 +20,7 @@ const explore = [
 const group = [
   { label: 'About', href: '/about' },
   { label: 'Culture', href: '/culture' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ]
 const social = [

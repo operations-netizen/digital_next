@@ -1,4 +1,3 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import { timeline } from '@/lib/site'
 
@@ -23,8 +22,7 @@ export default function AboutTimeline() {
             {/* Heading - sticks alongside the scrolling milestones */}
             <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
               <Reveal>
-                <Eyebrow>Our story</Eyebrow>
-                <h2 className="display mt-6 max-w-[14ch] text-statement">
+                <h2 className="display max-w-[14ch] text-statement">
                   Built steadily,{' '}
                   <em className="italic text-accent">on purpose</em>.
                 </h2>

@@ -1,8 +1,6 @@
 import { withBase } from '@/lib/asset'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
-import CountUp from '@/components/ui/CountUp'
 import { groupLeadership, brandLeadership, type LeaderMember } from '@/lib/about'
 import { companies } from '@/lib/companies'
 
@@ -105,8 +103,13 @@ function Profile({
 function TierLabel({ label }: { label: string }) {
   return (
     <Reveal>
-      <div className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta">
-        <span className="text-ink/70">{label}</span>
+      {/* centred tier label between hairlines, the label on an indigo-edged pill */}
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-line" />
+        <span className="rounded-full border border-accent/25 bg-[#F6F6FA] px-4 py-1.5 font-mono text-[0.625rem] uppercase tracking-meta text-accent">
+          {label}
+        </span>
+        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-line" />
       </div>
     </Reveal>
   )
@@ -127,42 +130,18 @@ export default function LeadershipGrid() {
     <section className="pb-14 pt-4 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
       <div className="shell">
         <div>
-          {/* Section heading - symmetric like the other /about headers: the
-              figure block's top lines up with the eyebrow, the paragraph's
-              bottom with the headline's. */}
-          <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-stretch lg:gap-x-16">
-            <div className="lg:col-span-7 lg:flex lg:flex-col lg:items-start lg:justify-between">
-              <Reveal className="flex">
-                <Eyebrow>Leadership</Eyebrow>
-              </Reveal>
-              <TextReveal
-                as="h2"
-                className="display mt-6 text-statement"
-                lines={[
-                  <>The people building</>,
-                  <>
-                    what&rsquo;s <em className="italic text-accent">next</em>.
-                  </>,
-                ]}
-              />
-            </div>
-            <Reveal delay={0.15} className="lg:col-span-5 lg:col-start-8 lg:flex lg:flex-col lg:justify-between">
-              <div className="flex items-end gap-5 border-b border-line pb-6">
-                <span className="font-serif text-[clamp(3rem,5vw,4.5rem)] font-light leading-[0.8] tracking-tightest text-ink tabular-nums">
-                  <CountUp value={groupLeadership.length + brandLeadership.length} />
-                </span>
-                <span className="pb-1 font-mono text-[0.6875rem] uppercase leading-[1.7] tracking-meta text-muted">
-                  Leaders across
-                  <br />
-                  the group
-                </span>
-              </div>
-              <p className="mt-6 text-lg leading-relaxed text-muted [text-wrap:pretty]">
-                Behind every company is a team of operators, builders, and
-                specialists working together to create long-term value across
-                the Digital Next ecosystem.
-              </p>
-            </Reveal>
+          {/* Section heading - centred over the portraits, set large */}
+          <div className="mx-auto flex max-w-[52rem] flex-col items-center text-center">
+            <TextReveal
+              as="h2"
+              className="display text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[1.02] [text-wrap:balance]"
+              lines={[
+                <>The people building</>,
+                <>
+                  what&rsquo;s <em className="italic text-accent">next</em>.
+                </>,
+              ]}
+            />
           </div>
 
           {/* Group leadership */}

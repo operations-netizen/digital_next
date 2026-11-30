@@ -103,22 +103,28 @@ export const techStack: { name: string; role: string }[] = [
 ]
 
 // ── Life at Digital Next ──────────────────────────────────────────────────
-// Intentional placeholders for real photography (no stock imagery). Each
-// frame is captioned; swap `image` in when real photos exist.
+// Real photography from the office, launches and events. `shape` sets the
+// tile in the gallery's bento grid: 'wide' (2 cols), 'tall' (2 rows),
+// 'feature' (2 x 2). Captions describe the moment, not the people.
 export interface LifeFrame {
   caption: string
-  image?: string
-  /** Grid emphasis - 'wide' spans two columns on desktop. */
-  span?: 'wide'
+  tag: 'Events' | 'Office' | 'Launches'
+  image: string
+  shape?: 'wide' | 'tall' | 'feature'
 }
 
 export const lifeFrames: LifeFrame[] = [
-  { caption: 'The studio', span: 'wide' },
-  { caption: 'Working sessions' },
-  { caption: 'Build days' },
-  { caption: 'Launches' },
-  { caption: 'Workshops' },
-  { caption: 'The whole group', span: 'wide' },
+  { caption: 'SEO Mastery Summit 2026', tag: 'Events', image: '/life/summit-team.jpg', shape: 'feature' },
+  { caption: 'On stage: winning AI visibility', tag: 'Events', image: '/life/on-stage.jpg', shape: 'tall' },
+  { caption: 'Launching Digital PR Unfiltered', tag: 'Launches', image: '/life/book-launch-portrait.jpg', shape: 'tall' },
+  { caption: 'The office floor', tag: 'Office', image: '/life/office-floor.jpg', shape: 'wide' },
+  { caption: 'The DWS booth', tag: 'Events', image: '/life/dws-booth.jpg', shape: 'tall' },
+  { caption: 'Conversations at the summit', tag: 'Events', image: '/life/summit-conversation.jpg', shape: 'wide' },
+  { caption: 'At the booth', tag: 'Events', image: '/life/dws-booth-duo.jpg', shape: 'tall' },
+  { caption: 'Book launch at the office', tag: 'Launches', image: '/life/book-launch-office.jpg', shape: 'tall' },
+  { caption: 'Between sprints', tag: 'Office', image: '/life/office-breakout.jpg', shape: 'wide' },
+  { caption: 'Talking shop', tag: 'Events', image: '/life/summit-talk.jpg', shape: 'wide' },
+  { caption: 'Meeting the community', tag: 'Events', image: '/life/dws-booth-guest.jpg', shape: 'tall' },
 ]
 
 // ── Awards ────────────────────────────────────────────────────────────────

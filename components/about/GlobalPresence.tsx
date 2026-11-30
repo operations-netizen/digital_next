@@ -1,4 +1,3 @@
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import { locations } from '@/lib/about'
 
@@ -13,10 +12,7 @@ export default function GlobalPresence() {
       <div className="shell">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Reveal>
-              <Eyebrow tone="light">Global presence</Eyebrow>
-            </Reveal>
-            <h2 className="display mt-6 max-w-[16ch] text-statement text-white">
+            <h2 className="display max-w-[16ch] text-statement text-white">
               Remote-first,{' '}
               <em className="italic text-accent">globally connected</em>.
             </h2>

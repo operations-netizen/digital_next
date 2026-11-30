@@ -1,6 +1,5 @@
 import { withBase } from '@/lib/asset'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 import { companies } from '@/lib/companies'
@@ -59,9 +58,6 @@ export default function WhoWeAre() {
       <div className="shell">
         {/* Section label. No rule of its own: the AnimatedDivider closing the
             stats strip above is the seam (a second rule here doubled it). */}
-        <Reveal>
-          <Eyebrow>Who we are</Eyebrow>
-        </Reveal>
 
         {/* Two columns. Left: statement, then the logo wall beneath it.
             Right: one continuous reading column - standfirst, a hairline,
@@ -69,7 +65,7 @@ export default function WhoWeAre() {
             headline, so nothing is stretched apart to meet the wall's
             edges. The brands as a logo wall make "independent brands"
             concrete. On phones: statement, copy, wall (DOM order). */}
-        <div className="mt-6 grid gap-y-8 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-12">
+        <div className="grid gap-y-8 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-12">
           <div className="lg:col-start-1 lg:row-start-1">
             <TextReveal
               as="h2"
@@ -228,7 +224,6 @@ export default function WhoWeAre() {
         <div className="shell">
           <Reveal>
             <div className="flex flex-col gap-2 border-b border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <Eyebrow className="text-white">Our principles</Eyebrow>
               <p className="text-[0.875rem] text-white/85">
                 Three ideas behind every brand in the group.
               </p>

@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '@/lib/motion'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Button from '@/components/ui/Button'
 import TextReveal from '@/components/ui/TextReveal'
 import EcosystemOrbit from './EcosystemOrbit'
@@ -58,12 +57,9 @@ export default function Hero() {
           />
 
           {/* Label sits under the headline, introducing the copy below it */}
-          <motion.div className="mt-8" {...fade(0.6)}>
-            <Eyebrow>A technology holding company</Eyebrow>
-          </motion.div>
 
           <motion.p
-            className="mt-6 max-w-[34rem] text-base leading-[1.7] text-muted sm:text-lg"
+            className="max-w-[34rem] text-base leading-[1.7] text-muted sm:text-lg"
             {...fade(0.7)}
           >
             We build and scale exceptional internet businesses across AI, SaaS,

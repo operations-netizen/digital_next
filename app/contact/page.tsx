@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/seo'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 import ContactForm from '@/components/home/ContactForm'
@@ -67,13 +66,10 @@ export default function ContactPage() {
         <div className="shell relative">
           <div className="grid gap-y-12 lg:grid-cols-12 lg:items-center lg:gap-x-16">
             <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="light">Contact</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h1"
                 trigger="mount"
-                className="display mt-6 max-w-[15ch] text-hero text-white"
+                className="display max-w-[15ch] text-hero text-white"
                 lines={[
                   <>Let&rsquo;s build something</>,
                   <>
@@ -169,8 +165,7 @@ export default function ContactPage() {
         <div className="shell">
           <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <Eyebrow>Who&rsquo;s writing</Eyebrow>
-              <h2 className="display mt-6 text-statement">
+              <h2 className="display text-statement">
                 Three ways <em className="italic text-accent">in</em>.
               </h2>
             </Reveal>
@@ -195,8 +190,7 @@ export default function ContactPage() {
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <Reveal>
-                <Eyebrow>Send an inquiry</Eyebrow>
-                <h2 className="display mt-6 text-statement">
+                <h2 className="display text-statement">
                   Start a <em className="italic text-accent">conversation</em>.
                 </h2>
                 <p className="mt-6 max-w-[40ch] text-base leading-[1.7] text-muted">
@@ -260,8 +254,7 @@ export default function ContactPage() {
         <div className="shell">
           <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <Eyebrow>FAQ</Eyebrow>
-              <h2 className="display mt-6 text-statement">
+              <h2 className="display text-statement">
                 Common <em className="italic text-accent">questions</em>.
               </h2>
             </Reveal>

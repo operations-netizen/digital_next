@@ -1,10 +1,8 @@
 import Reveal from '@/components/ui/Reveal'
 
 /**
- * The group's shared platform - eight capabilities as one hairline grid
- * under a header strip: an operating system every brand inherits, not eight
- * floating cards. No radius, no shadow; hover tints the cell and draws an
- * accent rule across its top (the site-wide hover language).
+ * The group's shared platform - eight capabilities as equal cards, each a
+ * glyph in a ring, the capability and a line on it.
  */
 
 type Key =
@@ -106,49 +104,30 @@ function Icon({ k }: { k: Key }) {
 
 export default function SharedPlatform() {
   return (
-    <div className="border-l border-t border-line">
-      {/* Header strip - names the system and counts it */}
-      <Reveal>
-        <div className="flex flex-col gap-1 border-b border-r border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta text-muted">
-            Shared resources · Independent execution
-          </span>
-          <span className="font-mono text-[0.6875rem] uppercase tracking-meta text-accent">
-            {String(capabilities.length).padStart(2, '0')} capabilities
-          </span>
-        </div>
-      </Reveal>
-
-      {/* One hairline grid (collapsed borders: container top/left, each
-          cell right/bottom) - an operating system, not eight floating
-          cards. Hover: soft tint, an accent rule draws across the cell's
-          top, icon and title turn accent, title nudges right. */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4">
-        {capabilities.map((c, i) => (
-          <Reveal key={c.no} delay={(i % 4) * 0.06} className="h-full">
-            <div className="group relative flex h-full flex-col border-b border-r border-line px-6 py-7 transition-colors duration-500 ease-editorial hover:bg-[#FAFAFC] sm:px-8 sm:py-8">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-editorial group-hover:scale-x-100"
-              />
-              <div className="flex items-center gap-3">
-                <span className="text-ink/60 transition-colors duration-500 ease-editorial group-hover:text-accent">
-                  <Icon k={c.key} />
-                </span>
-                <span className="font-mono text-[0.6875rem] tabular-nums tracking-meta text-accent/70">
-                  {c.no}
-                </span>
-              </div>
-              <h3 className="mt-6 font-serif text-[1.375rem] font-normal leading-tight tracking-tight text-ink transition-[color,transform] duration-500 ease-editorial group-hover:translate-x-1 group-hover:text-accent">
-                {c.title}
-              </h3>
-              <p className="mt-2.5 max-w-[30ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
-                {c.desc}
-              </p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+    // Eight equal cards (the card language of the stats above): a glyph in
+    // a ring, the capability and a line on it. Hover: the card lifts, an
+    // accent rule draws across its top, the ring fills indigo, the title
+    // nudges right.
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+      {capabilities.map((c, i) => (
+        <Reveal key={c.no} delay={(i % 4) * 0.06} className="h-full">
+          <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[linear-gradient(180deg,#FFFFFF,#F7F7FA)] p-6 shadow-[0_2px_8px_-4px_rgba(17,17,17,0.06)] transition-[transform,box-shadow,border-color] duration-[400ms] ease-editorial hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_24px_50px_-24px_rgba(79,70,255,0.35)] sm:p-7">
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-[500ms] ease-editorial group-hover:scale-x-100"
+            />
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-accent transition-[background-color,border-color,color] duration-[400ms] ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+              <Icon k={c.key} />
+            </span>
+            <h3 className="mt-6 font-serif text-[1.375rem] font-normal leading-tight tracking-tight text-ink transition-transform duration-[400ms] ease-editorial group-hover:translate-x-1">
+              {c.title}
+            </h3>
+            <p className="mt-2 max-w-[28ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-[400ms] ease-editorial group-hover:text-ink/75">
+              {c.desc}
+            </p>
+          </div>
+        </Reveal>
+      ))}
     </div>
   )
 }

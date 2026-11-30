@@ -207,6 +207,17 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* Brand marquee: the track is laid twice, so half a track = one loop. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee 46s linear infinite reverse;
+}
 
 /* How We Build - lifecycle ring + flywheel */
 @keyframes hwb-spin {

@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/seo'
 import { withBase } from '@/lib/asset'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 import ProcessTimeline from '@/components/careers/ProcessTimeline'
@@ -35,17 +34,14 @@ export default function CareersPage() {
   return (
     <>
       {/* 01 - Hero */}
-      <section className="pt-28 pb-10 sm:pt-32 sm:pb-14 lg:pt-28 lg:pb-16">
+      <section className="pt-28 pb-10 sm:pt-32 sm:pb-14 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-16">
         <div className="shell">
           <div className="grid gap-y-16 lg:grid-cols-12 lg:items-start lg:gap-x-16">
             <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow>Careers</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h1"
                 trigger="mount"
-                className="display mt-6 max-w-[12ch] text-hero"
+                className="display max-w-[12ch] text-hero"
                 lines={[
                   <>Build work</>,
                   <>
@@ -105,8 +101,7 @@ export default function CareersPage() {
                 Careers eyebrow, each row jumps to open roles. Hover: number
                 and name turn accent, name nudges right, a down arrow shows. */}
             <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.2}>
-              <Eyebrow>Where people build</Eyebrow>
-              <ul className="mt-8 border-b border-line">
+              <ul className="border-b border-line">
                 {careerIndex.map((c, i) => (
                   <li key={c.name}>
                     <a
@@ -148,12 +143,9 @@ export default function CareersPage() {
           <div>
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <Reveal>
-                  <Eyebrow>Why Digital Next</Eyebrow>
-                </Reveal>
                 <TextReveal
                   as="h2"
-                  className="display mt-6 max-w-[16ch] text-statement"
+                  className="display max-w-[16ch] text-statement"
                   lines={[
                     <>Independent teams.</>,
                     <>
@@ -211,8 +203,7 @@ export default function CareersPage() {
       <section data-nav-dark className="bg-dark py-14 text-white sm:py-16 lg:py-20">
         <div className="shell">
           <Reveal>
-            <Eyebrow tone="light">How we work</Eyebrow>
-            <h2 className="display mt-6 max-w-[16ch] text-statement text-white">
+            <h2 className="display max-w-[16ch] text-statement text-white">
               Small teams.
               <br />
               <em className="italic text-accent">Real responsibility</em>.
@@ -249,12 +240,9 @@ export default function CareersPage() {
           <div className="border-t border-line pt-8 sm:pt-10">
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <Reveal>
-                  <Eyebrow>Who thrives here</Eyebrow>
-                </Reveal>
                 <TextReveal
                   as="h2"
-                  className="display mt-6 max-w-[16ch] text-statement"
+                  className="display max-w-[16ch] text-statement"
                   lines={[
                     <>Curious builders.</>,
                     <>
@@ -314,8 +302,7 @@ export default function CareersPage() {
         <div className="shell">
           <div className="border-t border-line pt-8 sm:pt-10">
             <Reveal>
-              <Eyebrow>Careers across the group</Eyebrow>
-              <h2 className="display mt-6 max-w-[16ch] text-statement">
+              <h2 className="display max-w-[16ch] text-statement">
                 Five brands.{' '}
                 <em className="italic text-accent">Many ways to build</em>.
               </h2>
@@ -418,10 +405,9 @@ export default function CareersPage() {
             }
           >
             <Reveal>
-              <Eyebrow>Open roles</Eyebrow>
               <TextReveal
                 as="h2"
-                className="display mt-6 max-w-[14ch] text-statement"
+                className="display max-w-[14ch] text-statement"
                 lines={[
                   <>Find where</>,
                   <>
@@ -519,10 +505,9 @@ export default function CareersPage() {
         <div className="shell">
           <div className="border-t border-line pt-8 sm:pt-10">
             <Reveal>
-              <Eyebrow>What to expect</Eyebrow>
               <TextReveal
                 as="h2"
-                className="display mt-6 max-w-[20ch] text-statement"
+                className="display max-w-[20ch] text-statement"
                 lines={[
                   <>A clear process,</>,
                   <>
@@ -550,12 +535,9 @@ export default function CareersPage() {
             {/* Left: pitch + what happens next, centred on the form panel's
                 axis so the two columns balance. */}
             <div className="lg:col-span-5">
-              <Reveal>
-                <Eyebrow tone="light">Don&rsquo;t see the right role?</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h2"
-                className="display mt-7 text-[clamp(2.25rem,3.6vw,3.25rem)] text-white"
+                className="display text-[clamp(2.25rem,3.6vw,3.25rem)] text-white"
                 lines={[
                   <>Good people are</>,
                   <>worth knowing</>,

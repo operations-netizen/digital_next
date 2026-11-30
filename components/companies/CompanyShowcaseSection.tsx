@@ -6,13 +6,13 @@ import Reveal from '@/components/ui/Reveal'
  * A single brand chapter for the Brands page.
  *
  * A full-width, two-column editorial row split 6/6 by a vertical hairline
- * spine. The copy side: a large serif numeral, the NAME as the headline,
- * category, description, CTA. The other side: the logo in a calm brand tile
+ * spine. The copy side: the NAME as the headline, category, mission,
+ * description, CTA. The other side: the logo in a calm brand tile
  * (soft wash of the brand colour, brand-colour rule on top, one consistent
  * logo size) above a labelled fact table - each fact says what it is.
  *
- * Each row speaks in its own brand colour (`color`): numeral, accent rule,
- * CTA, the tile and a faint hover tint - the same
+ * Each row speaks in its own brand colour (`color`): accent rule, CTA,
+ * the tile and a faint hover tint - the same
  * treatment as the hero name list. Layout alternates via `reverse` for
  * rhythm; DOM order stays reading-logical. Interaction is CSS-only (group
  * hover); entrance uses the shared `Reveal`, so it stays reduced-motion
@@ -20,12 +20,13 @@ import Reveal from '@/components/ui/Reveal'
  */
 
 export interface CompanyShowcaseSectionProps {
-  /** Anchor id, so the hero index can jump to this row. */
+  /** Anchor id, so the hero switcher can jump to this row. */
   id?: string
-  index: string
   name: string
   category: string
   description: string
+  /** One-line mission, set as a serif pull-line under the name. */
+  mission?: string
   /** Labelled facts for the table beside the logo. */
   facts: { label: string; value: string }[]
   /** Brand primary colour - drives every accent in the row. */
@@ -47,10 +48,10 @@ export interface CompanyShowcaseSectionProps {
 
 export default function CompanyShowcaseSection({
   id,
-  index,
   name,
   category,
   description,
+  mission,
   facts,
   color,
   logo,
@@ -62,7 +63,7 @@ export default function CompanyShowcaseSection({
   logoMax = 'h-12',
   fallback,
 }: CompanyShowcaseSectionProps) {
-  // 12-col placement, split 6/6. Copy (numeral sits on the name's line)
+  // 12-col placement, split 6/6. Copy
   // takes one side; the logo side takes the other six and stretches the
   // full row height so its hairline spine runs edge to edge.
   const bodyCol = reverse
@@ -96,11 +97,15 @@ export default function CompanyShowcaseSection({
                   : 'lg:border-l lg:border-line lg:pl-16'
               }`}
             >
-              {/* Brand tile: soft wash of the brand colour, brand rule on top */}
-              <div
-                className="relative flex h-40 w-full items-center justify-center overflow-hidden border-t-2 border-[var(--brand)]"
-                style={{ background: `color-mix(in srgb, ${color} 6%, white)` }}
-              >
+              {/* Brand tile: a white card with the brand's colour as a rule
+                  along the top and a pool in the corner, the mark centred. */}
+              <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-32px_rgba(17,17,17,0.3)] transition-shadow duration-[600ms] ease-editorial group-hover:shadow-[0_32px_70px_-30px_rgba(17,17,17,0.4)]">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-[var(--brand)]" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full transition-opacity duration-[600ms] ease-editorial"
+                  style={{ background: `radial-gradient(closest-side, ${color}40, ${color}0D 55%, transparent)` }}
+                />
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -109,10 +114,10 @@ export default function CompanyShowcaseSection({
                     loading="lazy"
                     width={logoWidth}
                     height={logoHeight}
-                    className={`w-auto max-w-[70%] object-contain transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.03] ${logoMax}`}
+                    className={`relative w-auto max-w-[70%] object-contain transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.04] ${logoMax}`}
                   />
                 ) : (
-                  <div className="transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.03]">
+                  <div className="relative transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.04]">
                     {fallback}
                   </div>
                 )}
@@ -128,14 +133,14 @@ export default function CompanyShowcaseSection({
                     <dt className="font-mono text-[0.625rem] uppercase tracking-meta text-muted">
                       {f.label}
                     </dt>
-                    <dd className="text-[0.9375rem] text-ink">{f.value}</dd>
+                    <dd className="font-serif text-[1.0625rem] leading-snug tracking-tight text-ink">{f.value}</dd>
                   </div>
                 ))}
                 <div className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-line py-2.5">
                   <dt className="font-mono text-[0.625rem] uppercase tracking-meta text-muted">
                     Website
                   </dt>
-                  <dd className="text-[0.9375rem] text-ink">
+                  <dd className="font-serif text-[1.0625rem] leading-snug tracking-tight text-ink">
                     {host} <span className="text-[var(--brand)]">&#8599;</span>
                   </dd>
                 </div>
@@ -146,23 +151,20 @@ export default function CompanyShowcaseSection({
           {/* Body - name (headline), category, accent, description, CTA */}
           <div className={bodyCol}>
             <Reveal delay={0.08}>
-              <div className="flex items-baseline gap-4 sm:gap-5">
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 font-serif text-[2.25rem] font-light leading-none tracking-tight text-[var(--brand)] tabular-nums"
-                >
-                  {index}
-                </span>
-                <h2 className="font-serif font-normal leading-[1.04] tracking-tightest text-ink text-[clamp(2rem,3.4vw,3.25rem)] transition-transform duration-[600ms] ease-editorial group-hover:-translate-y-0.5">
-                  {name}
-                </h2>
-              </div>
+              <h2 className="font-serif font-normal leading-[1.04] tracking-tightest text-ink text-[clamp(2rem,3.4vw,3.25rem)] transition-transform duration-[600ms] ease-editorial group-hover:-translate-y-0.5">
+                {name}
+              </h2>
               <span className="mt-3 block font-mono text-[0.6875rem] uppercase tracking-[0.26em] text-muted">
                 {category}
               </span>
+              {mission && (
+                <p className="mt-6 max-w-[24ch] font-serif text-[1.375rem] font-light italic leading-[1.3] tracking-tight text-ink/85 sm:text-2xl">
+                  {mission}
+                </p>
+              )}
               <span
                 aria-hidden="true"
-                className="mt-5 block h-0.5 w-10 bg-[var(--brand)] transition-[width] duration-[600ms] ease-editorial group-hover:w-16"
+                className="mt-6 block h-0.5 w-10 bg-[var(--brand)] transition-[width] duration-[600ms] ease-editorial group-hover:w-16"
               />
             </Reveal>
 
@@ -173,12 +175,9 @@ export default function CompanyShowcaseSection({
             </Reveal>
 
             <Reveal delay={0.24}>
-              <span className="mt-4 inline-flex min-h-[2.75rem] items-center gap-2 text-[0.9375rem] font-medium text-[var(--brand)]">
-                <span className="relative">
-                  Visit brand
-                  <span className="absolute -bottom-1 left-0 h-px w-full bg-[var(--brand)] opacity-30 transition-opacity duration-[600ms] ease-editorial group-hover:opacity-100" />
-                </span>
-                <span className="transition-transform duration-[600ms] ease-editorial group-hover:-translate-y-1 group-hover:translate-x-1.5">
+              <span className="mt-7 inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-[0.9375rem] font-medium text-ink transition-[background-color,border-color,color] duration-[500ms] ease-editorial group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
+                Visit brand
+                <span className="transition-transform duration-[600ms] ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                   &#8599;
                 </span>
               </span>

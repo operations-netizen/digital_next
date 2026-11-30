@@ -1,11 +1,11 @@
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 import CountUp from '@/components/ui/CountUp'
 import CompanyShowcaseSection from '@/components/companies/CompanyShowcaseSection'
 import BrandNameWall from '@/components/companies/BrandNameWall'
+import SectorMarquee from '@/components/companies/SectorMarquee'
 import { companies } from '@/lib/companies'
 import { impactStats } from '@/lib/site'
 
@@ -94,13 +94,65 @@ const showcase: Record<
   },
 }
 
-const platform = [
-  { no: '01', name: 'Capital', note: 'Patient, permanent funding.' },
-  { no: '02', name: 'Engineering', note: 'Shared infrastructure and platforms.' },
-  { no: '03', name: 'Hiring', note: 'A recruitment engine for every brand.' },
-  { no: '04', name: 'Operations', note: 'Finance, legal, and operations.' },
-  { no: '05', name: 'Distribution', note: 'Demand and audience at scale.' },
-  { no: '06', name: 'Leadership', note: 'Operators who have built before.' },
+const platform: { no: string; name: string; note: string; icon: React.ReactNode }[] = [
+  {
+    no: '01',
+    name: 'Capital',
+    note: 'Patient, permanent funding.',
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 7.5v9M9.5 10c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.6-1.1 1.4-2.5 1.8-2.5.8-2.5 1.8 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.6" />
+      </>
+    ),
+  },
+  {
+    no: '02',
+    name: 'Engineering',
+    note: 'Shared infrastructure and platforms.',
+    icon: <path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14" />,
+  },
+  {
+    no: '03',
+    name: 'Hiring',
+    note: 'A recruitment engine for every brand.',
+    icon: (
+      <>
+        <circle cx="12" cy="8.5" r="3.5" />
+        <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+      </>
+    ),
+  },
+  {
+    no: '04',
+    name: 'Operations',
+    note: 'Finance, legal, and operations.',
+    icon: (
+      <>
+        <path d="M4 7h16M4 12h16M4 17h16" />
+        <circle cx="9" cy="7" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="8" cy="17" r="1.6" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  {
+    no: '05',
+    name: 'Distribution',
+    note: 'Demand and audience at scale.',
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8" />
+      </>
+    ),
+  },
+  {
+    no: '06',
+    name: 'Leadership',
+    note: 'Operators who have built before.',
+    icon: <path d="M6 21V4M6 4h11l-2.5 3.5L17 11H6" />,
+  },
 ]
 
 export default function CompaniesPage() {
@@ -110,22 +162,15 @@ export default function CompaniesPage() {
           brands as a compact hover-reveal list (hover a name: the rest dim,
           it takes its brand colour, a preview card follows the cursor). It
           doubles as the index - each name jumps to its showcase below. */}
-      <section className="pt-28 pb-16 sm:pt-32 sm:pb-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-16">
-        <div className="shell">
+      <section className="pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:flex-col lg:pt-28">
+        {/* Statement + switcher, centred in the space above the strip */}
+        <div className="shell pb-16 lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:pb-14">
           <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-16">
             <div className="lg:col-span-6">
-              <Reveal>
-                <div className="flex items-baseline gap-4">
-                  <Eyebrow>Our brands</Eyebrow>
-                  <span className="font-mono text-[0.6875rem] tabular-nums tracking-meta text-accent">
-                    {String(companies.length).padStart(2, '0')}
-                  </span>
-                </div>
-              </Reveal>
               <TextReveal
                 as="h1"
                 trigger="mount"
-                className="display text-statement mt-6 max-w-[15ch] [text-wrap:balance]"
+                className="display text-statement max-w-[15ch] [text-wrap:balance]"
                 lines={[
                   <>Five brands.</>,
                   <>
@@ -149,17 +194,33 @@ export default function CompaniesPage() {
             </div>
           </div>
         </div>
+
+        {/* Full-bleed dark strip closing the hero: a short caption on the
+            left and the disciplines the group covers gliding across on the
+            right (what the brands do - their marks are already above). */}
+        <div data-nav-dark className="relative overflow-hidden bg-dark text-white">
+          {/* an accent edge along the top, and a soft indigo pool under the
+              track so the cards sit in light rather than on flat black */}
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(79,70,255,0.9),transparent)]" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[8%] top-1/2 h-[26rem] w-[60%] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.28),rgba(79,70,255,0.08)_55%,transparent)]"
+          />
+          <div className="shell relative grid items-center gap-y-6 py-8 lg:grid-cols-12 lg:gap-x-10 lg:py-9">
+            <Reveal className="lg:col-span-3">
+              <p className="font-serif text-xl font-light leading-tight tracking-tight text-white">
+                One group. <em className="italic text-[#A5A1FF]">Many disciplines.</em>
+              </p>
+            </Reveal>
+            <Reveal delay={0.1} className="min-w-0 lg:col-span-9 lg:border-l lg:border-white/10 lg:pl-10">
+              <SectorMarquee />
+            </Reveal>
+          </div>
+        </div>
       </section>
 
       {/* 02 - Company showcase */}
-      <section className="pt-0">
-        <div className="shell">
-          <Reveal>
-            <div className="pb-4">
-              <Eyebrow>The companies</Eyebrow>
-            </div>
-          </Reveal>
-        </div>
+      <section className="pt-14 sm:pt-16">
 
         {companies.map((c, i) => {
           const s = showcase[c.id]
@@ -167,10 +228,10 @@ export default function CompaniesPage() {
             <CompanyShowcaseSection
               key={c.id}
               id={c.id}
-              index={String(i + 1).padStart(2, '0')}
               name={c.name}
               category={s.category}
               description={s.description}
+              mission={c.mission}
               facts={[
                 c.founded
                   ? { label: 'Founded', value: c.founded }
@@ -202,8 +263,7 @@ export default function CompaniesPage() {
               supporting copy right, bottom-aligned to the headline. */}
           <div className="grid gap-y-7 lg:grid-cols-12 lg:items-end lg:gap-x-16">
             <Reveal className="lg:col-span-7">
-              <Eyebrow tone="light">The shared platform</Eyebrow>
-              <h2 className="display mt-6 max-w-[16ch] text-statement text-white">
+              <h2 className="display max-w-[16ch] text-statement text-white">
                 Different brands.
                 <br />
                 <em className="italic text-accent">One operating advantage</em>.
@@ -218,40 +278,52 @@ export default function CompaniesPage() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-x-16 gap-y-14 sm:mt-16 sm:grid-cols-2 sm:gap-y-16 lg:mt-20 lg:grid-cols-3">
-            {platform.map((p) => (
-              <Reveal key={p.no}>
-                {/* Hover: an accent rule draws across the top hairline, a soft
-                    accent glow rises from it, the number lights up with a
-                    growing tick, the title nudges right. Decorative only -
-                    these aren't links. */}
-                <div className="group relative border-t border-white/10 pb-4 pt-7">
+          {/* Capabilities as open rows - no cells or boxes: a glyph in a thin
+              ring beside the capability and a line on it, three across with
+              air between. Hover lights the ring and the icon in the accent
+              and nudges the title; decorative only - these aren't links. */}
+          <div className="mt-12 grid gap-x-12 gap-y-10 sm:mt-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-16 lg:gap-y-14">
+            {platform.map((p, i) => (
+              <Reveal key={p.no} delay={(i % 3) * 0.08}>
+                {/* Hover: the row lifts on a soft tinted panel with an accent
+                    glow spilling past it and an accent rule drawing across
+                    its top; the ring fills indigo with the icon in white and
+                    turns a touch, the title nudges right, the line brightens. */}
+                <div className="group relative -mx-5 flex items-start gap-5 rounded-xl px-5 py-5 transition-transform duration-[500ms] ease-editorial hover:-translate-y-1">
                   <span
                     aria-hidden="true"
-                    className="absolute -top-px left-0 h-0.5 w-full origin-left scale-x-0 bg-accent shadow-[0_0_1rem_0.125rem_rgba(79,70,255,0.55)] transition-transform duration-[600ms] ease-editorial group-hover:scale-x-100"
+                    className="pointer-events-none absolute -inset-x-6 -inset-y-8 bg-[radial-gradient(closest-side,rgba(79,70,255,0.22),rgba(79,70,255,0.06)_55%,transparent)] opacity-0 transition-opacity duration-[600ms] ease-editorial group-hover:opacity-100"
                   />
-                  {/* Glow spills past the item on every side and fades to fully
-                      transparent before its own edge (closest-side), so it
-                      never shows a hard boundary. */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-x-12 -top-16 h-[16rem] bg-[radial-gradient(closest-side,rgba(79,70,255,0.2),rgba(79,70,255,0.06)_55%,transparent)] opacity-0 transition-opacity duration-[600ms] ease-editorial group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-0 rounded-xl bg-white/[0.04] opacity-0 transition-opacity duration-[500ms] ease-editorial group-hover:opacity-100"
                   />
-                  <span className="relative flex items-center gap-4">
-                    <span className="font-mono text-[0.6875rem] tracking-meta text-accent/80 transition-colors duration-[600ms] ease-editorial group-hover:text-accent">
-                      {p.no}
-                    </span>
-                    <span
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-5 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-[500ms] ease-editorial group-hover:scale-x-100"
+                  />
+                  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/80 transition-[border-color,color,background-color,box-shadow,transform] duration-[500ms] ease-editorial group-hover:-rotate-6 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_0_0_0.375rem_rgba(79,70,255,0.18),0_12px_30px_-10px_rgba(79,70,255,0.7)]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.4}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5"
                       aria-hidden="true"
-                      className="h-px w-0 bg-accent transition-[width] duration-[600ms] ease-editorial group-hover:w-10"
-                    />
+                    >
+                      {p.icon}
+                    </svg>
                   </span>
-                  <h3 className="relative mt-6 font-serif text-[1.75rem] font-normal leading-tight tracking-tight text-white/90 transition-[color,transform] duration-[600ms] ease-editorial group-hover:translate-x-1 group-hover:text-white">
-                    {p.name}
-                  </h3>
-                  <p className="relative mt-3 max-w-[32ch] text-base leading-[1.7] text-white/45 transition-colors duration-[600ms] ease-editorial group-hover:text-white/80">
-                    {p.note}
-                  </p>
+                  <div className="relative min-w-0 pt-1">
+                    <h3 className="font-serif text-[1.5rem] font-normal leading-tight tracking-tight text-white transition-transform duration-[500ms] ease-editorial group-hover:translate-x-1">
+                      {p.name}
+                    </h3>
+                    <p className="mt-2 max-w-[28ch] text-[0.9375rem] leading-[1.65] text-white/50 transition-colors duration-[500ms] ease-editorial group-hover:text-white/85">
+                      {p.note}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -260,21 +332,17 @@ export default function CompaniesPage() {
       </section>
 
       {/* 04 - Portfolio philosophy (bridge). Follows the dark platform band,
-          so no hairline of its own. Symmetric header like the other sections:
-          the figure block's top lines up with the eyebrow, the paragraph's
-          bottom with the headline's. */}
+          so no hairline of its own. The statement sits centred against the
+          figure + three-row column on the right. */}
       <section className="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
         <div className="shell">
-          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-stretch">
-            <div className="lg:col-span-8 lg:flex lg:flex-col lg:items-start lg:justify-between">
-              <Reveal className="flex">
-                <Eyebrow>Our model</Eyebrow>
-              </Reveal>
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-8">
               <TextReveal
                 as="h2"
-                className="display mt-6 text-statement"
+                className="display text-statement"
                 lines={[
-                  <>We do not assemble brands for a quick exit.</>,
+                  <>We do not assemble brands for a quick win.</>,
                   <>
                     We build a group{' '}
                     <em className="italic text-accent">designed to compound</em>.
@@ -282,7 +350,7 @@ export default function CompaniesPage() {
                 ]}
               />
             </div>
-            <Reveal className="lg:col-span-4 lg:col-start-9 lg:flex lg:flex-col lg:justify-between" delay={0.15}>
+            <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.15}>
               <div className="flex items-end gap-5 border-b border-line pb-6">
                 <span className="font-serif text-[clamp(3rem,5vw,4.5rem)] font-light leading-[0.8] tracking-tightest text-ink tabular-nums">
                   <CountUp value={yearsBuilding.value} suffix={yearsBuilding.suffix} />
@@ -293,12 +361,29 @@ export default function CompaniesPage() {
                   for the long term
                 </span>
               </div>
-              <p className="mt-6 text-lg leading-relaxed text-muted [text-wrap:pretty] lg:text-xl lg:leading-[1.65]">
-                Every business keeps its identity and operating autonomy. Digital
-                Next focuses on long-term ownership, shared expertise, and
-                patient company building rather than short-term financial
-                engineering.
-              </p>
+              {/* The model in three lines, as rows rather than a grey
+                  paragraph: what each brand keeps, what the group shares,
+                  and the horizon. Hover lights the row's point. */}
+              <ul className="mt-2">
+                {[
+                  { title: 'Independent brands', note: 'Every business keeps its identity and its own team.' },
+                  { title: 'Shared expertise', note: 'Capital, talent, and technology move across the group.' },
+                  { title: 'Patient building', note: 'Decades, not quarters. Ownership, not financial engineering.' },
+                ].map((row) => (
+                  <li key={row.title} className="group flex gap-4 border-b border-line py-5 last:border-b-0">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/50 transition-[background-color,box-shadow] duration-[400ms] ease-editorial group-hover:bg-accent group-hover:shadow-[0_0_0_0.25rem_rgba(79,70,255,0.15)]"
+                    />
+                    <span>
+                      <span className="block font-serif text-xl leading-tight tracking-tight text-ink transition-transform duration-[400ms] ease-editorial group-hover:translate-x-0.5">
+                        {row.title}
+                      </span>
+                      <span className="mt-1.5 block text-[0.9375rem] leading-[1.6] text-muted">{row.note}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
         </div>
@@ -319,12 +404,9 @@ export default function CompaniesPage() {
         />
         <div className="shell relative z-10">
           <div className="mx-auto flex max-w-[55rem] flex-col items-center">
-            <Reveal>
-              <Eyebrow tone="light">Build with us</Eyebrow>
-            </Reveal>
             <TextReveal
               as="h2"
-              className="display mt-8 max-w-[20ch] text-[clamp(2.75rem,6vw,5.5rem)] font-light leading-[1.04] tracking-tightest text-white"
+              className="display max-w-[20ch] text-[clamp(2.75rem,6vw,5.5rem)] font-light leading-[1.04] tracking-tightest text-white"
               lines={[
                 <>The next enduring brand</>,
                 <>

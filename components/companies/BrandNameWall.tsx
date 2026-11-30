@@ -1,175 +1,152 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import Reveal from '@/components/ui/Reveal'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { withBase } from '@/lib/asset'
 import { companies } from '@/lib/companies'
 import { useReducedMotion } from '@/lib/motion'
 
 /**
- * Hover-reveal name wall - the /brands hero centrepiece.
- *
- * The six brand names, set huge in the display serif like a contents
- * spread. Hovering (or focusing) one dims the rest, tints it in that
- * brand's own colour, and floats a preview card - logo, category, founding
- * year - beside the cursor. Each row jumps to the brand's showcase below.
- *
- * The cursor card only exists on devices that can hover; touch screens get
- * the category inline and a plain tap-through. Position updates write
- * straight to the card's transform (no re-render per mouse move); under
- * reduced motion the card still appears but snaps instead of gliding.
+ * Featured-brand switcher - the /brands hero centrepiece. One large card
+ * shows a brand (index, mark in its own colours, category, a line about
+ * it, and a route to its showcase); a row of logo tabs beneath switches
+ * between them. It advances on its own every two seconds, pausing while
+ * the pointer (or keyboard focus) is on it; under reduced motion it never
+ * auto-advances and the card swaps without animation. Each brand's own colour marks the card's
+ * top edge, its corner glow and the active tab.
  */
+
 export default function BrandNameWall() {
   const reduce = useReducedMotion()
-  const [active, setActive] = useState<number | null>(null)
-  const [canHover, setCanHover] = useState(false)
-  const cardRef = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const c = companies[index]
 
   useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const sync = () => setCanHover(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-
-  const place = (x: number, y: number, snap = false) => {
-    const card = cardRef.current
-    if (!card) return
-    // Open below-right of the pointer so it never covers the hovered name
-    // (only the dimmed rows beneath); flip left / above near the edges.
-    const w = card.offsetWidth
-    const h = card.offsetHeight
-    const left = x + 32 + w > window.innerWidth ? x - w - 32 : x + 32
-    const top = y + 56 + h > window.innerHeight ? y - h - 56 : y + 56
-    const t = `translate3d(${left}px, ${top}px, 0)`
-    if (snap) {
-      // Appearing from hidden: jump to the pointer instead of gliding in
-      // from wherever the card last was.
-      card.style.transition = 'none'
-      card.style.transform = t
-      void card.offsetWidth
-      card.style.transition = ''
-    } else {
-      card.style.transform = t
-    }
-  }
-
-  const current = active === null ? null : companies[active]
+    if (reduce || paused) return
+    const t = setInterval(() => setIndex((i) => (i + 1) % companies.length), 2000)
+    return () => clearInterval(t)
+  }, [reduce, paused, index])
 
   return (
-    <div className="relative">
-      <ul
-        onMouseLeave={() => setActive(null)}
-        onMouseMove={(e) => canHover && place(e.clientX, e.clientY)}
+    <div
+      className="flex flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {/* Featured card */}
+      <div
+        className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_28px_70px_-32px_rgba(17,17,17,0.35)]"
+        style={{ '--brand': c.primaryColor } as React.CSSProperties}
+        aria-live="polite"
       >
-        {companies.map((c, i) => {
-          const dim = active !== null && active !== i
-          const on = active === i
+        {/* The new brand's content fades up over the card in place - no
+            exit phase, so the card never sits empty between brands. */}
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={c.id}
+            initial={reduce ? false : { opacity: 0.35, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="relative p-6 sm:p-8"
+          >
+            {/* brand colour: a rule along the top, a pool in the corner */}
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-[var(--brand)]" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full"
+              style={{
+                background: `radial-gradient(closest-side, ${c.primaryColor}40, ${c.primaryColor}0D 55%, transparent)`,
+              }}
+            />
+
+            <div className="relative flex items-start justify-end">
+              <span className="font-mono text-[0.625rem] uppercase tracking-meta text-muted">
+                {c.founded ? `Est. ${c.founded}` : c.status}
+              </span>
+            </div>
+
+            <div className="relative flex h-20 items-center sm:h-24">
+              {c.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={withBase(c.logo)}
+                  alt={`${c.name} logo`}
+                  width={c.logoWidth}
+                  height={c.logoHeight}
+                  className={`w-auto object-contain ${
+                    c.id === 'digital-web-solutions' ? 'max-h-16 max-w-[9rem]' : 'max-h-9 max-w-[13rem]'
+                  }`}
+                />
+              ) : (
+                <span className="font-serif text-3xl leading-none tracking-tight text-ink">{c.name}</span>
+              )}
+            </div>
+
+            {/* Every mark is a wordmark, so it is the heading; the name is
+                kept for screen readers rather than printed twice. */}
+            <h2 className="sr-only">{c.name}</h2>
+            <p className="relative font-mono text-[0.625rem] uppercase tracking-meta text-muted">
+              {c.category}
+            </p>
+            <p className="relative mt-4 max-w-[36ch] text-[0.9375rem] leading-relaxed text-muted [text-wrap:pretty]">
+              {c.description}
+            </p>
+
+            <a
+              href={`#${c.id}`}
+              aria-label={`View ${c.name}`}
+              className="group relative mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-ink outline-none transition-colors duration-[250ms] ease-editorial hover:text-[var(--brand)] focus-visible:underline"
+            >
+              View brand
+              <span className="text-[var(--brand)] transition-transform duration-[250ms] ease-editorial group-hover:translate-y-0.5">
+                &darr;
+              </span>
+            </a>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Logo tabs */}
+      <div role="tablist" aria-label="Brands" className="grid grid-cols-5 gap-2 sm:gap-3">
+        {companies.map((b, i) => {
+          const on = i === index
           return (
-            <li key={c.id}>
-              <Reveal delay={0.1 + i * 0.06}>
-                <a
-                  href={`#${c.id}`}
-                  onMouseEnter={(e) => {
-                    if (canHover) place(e.clientX, e.clientY, active === null)
-                    setActive(i)
-                  }}
-                  onFocus={(e) => {
-                    setActive(i)
-                    const r = e.currentTarget.getBoundingClientRect()
-                    if (canHover) place(r.left + r.width * 0.55, r.top + r.height / 2, true)
-                  }}
-                  onBlur={() => setActive(null)}
-                  className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 border-t border-line py-3 outline-none sm:grid-cols-[2.75rem_1fr_auto]"
-                  style={{ '--brand': c.primaryColor } as React.CSSProperties}
-                >
-                  <span
-                    className={`self-center font-mono text-[0.6875rem] tabular-nums tracking-[0.12em] transition-colors duration-[400ms] ease-editorial ${
-                      on ? 'text-[var(--brand)]' : 'text-accent/70'
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-
-                  <span className="min-w-0">
-                    <span
-                      className={`block font-serif text-[clamp(1.5rem,2.4vw,2.25rem)] font-light leading-[1.12] tracking-tightest transition-[color,opacity,transform] duration-[500ms] ease-editorial ${
-                        on
-                          ? 'translate-x-1.5 text-[var(--brand)]'
-                          : dim
-                            ? 'text-ink opacity-35'
-                            : 'text-ink'
-                      }`}
-                    >
-                      {c.name}
-                    </span>
-                    {/* Category inline on touch screens (no hover card there) */}
-                    <span className="mt-1.5 block font-mono text-[0.625rem] uppercase tracking-meta text-muted [@media(hover:hover)_and_(pointer:fine)]:hidden">
-                      {c.category}
-                    </span>
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className={`text-[var(--brand)] transition-[opacity,transform] duration-[400ms] ease-editorial ${
-                      on ? 'translate-y-0.5 opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    &darr;
-                  </span>
-                </a>
-              </Reveal>
-            </li>
+            <button
+              key={b.id}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              aria-label={b.name}
+              onClick={() => setIndex(i)}
+              style={{ '--brand': b.primaryColor } as React.CSSProperties}
+              className={[
+                'relative flex h-14 items-center justify-center overflow-hidden rounded-xl border bg-white px-2 outline-none transition-[border-color,box-shadow,opacity,transform] duration-[400ms] ease-editorial focus-visible:ring-2 focus-visible:ring-accent/50 sm:h-16',
+                on
+                  ? 'border-[var(--brand)] shadow-[0_14px_30px_-16px_rgba(17,17,17,0.35)]'
+                  : 'border-line opacity-60 hover:-translate-y-0.5 hover:opacity-100',
+              ].join(' ')}
+            >
+              {b.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={withBase(b.logo)}
+                  alt=""
+                  width={b.logoWidth}
+                  height={b.logoHeight}
+                  className={`w-auto object-contain ${
+                    b.id === 'digital-web-solutions' ? 'max-h-8 max-w-[3.5rem] sm:max-h-9' : 'max-h-4 max-w-[4rem] sm:max-w-[4.5rem]'
+                  }`}
+                />
+              ) : (
+                <span className="font-mono text-[0.625rem] tracking-widest text-ink">{b.ticker}</span>
+              )}
+            </button>
           )
         })}
-      </ul>
-
-      {/* Cursor preview card - pointer devices only */}
-      {canHover && (
-        <div
-          ref={cardRef}
-          aria-hidden="true"
-          className={`pointer-events-none fixed left-0 top-0 z-40 w-[14.5rem] overflow-hidden border border-line bg-white shadow-[0_30px_70px_-35px_rgba(17,17,17,0.45)] ${
-            reduce ? '' : 'transition-[transform,opacity] duration-[350ms] ease-out'
-          } ${current ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {current && (
-            <>
-              <span className="block h-1 w-full" style={{ background: current.primaryColor }} />
-              <div className="flex h-20 items-center justify-center border-b border-line px-5">
-                {current.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={withBase(current.logo)}
-                    alt=""
-                    width={current.logoWidth}
-                    height={current.logoHeight}
-                    className={`w-auto object-contain ${
-                      current.id === 'digital-web-solutions' ? 'max-h-11 max-w-[6.5rem]' : 'max-h-6 max-w-[8.5rem]'
-                    }`}
-                  />
-                ) : (
-                  <span className="font-serif text-xl leading-none tracking-tight text-ink">
-                    {current.name}
-                  </span>
-                )}
-              </div>
-              <div className="space-y-1.5 px-4 py-3">
-                <p className="font-mono text-[0.625rem] uppercase tracking-meta text-muted">
-                  {current.category}
-                </p>
-                <p className="flex items-center justify-between text-[0.8125rem] text-ink">
-                  <span>{current.founded ? `Founded ${current.founded}` : current.status ?? 'In development'}</span>
-                  <span className="font-medium" style={{ color: current.primaryColor }}>
-                    View &darr;
-                  </span>
-                </p>
-              </div>
-            </>
-          )}
-        </div>
-      )}
+      </div>
     </div>
   )
 }

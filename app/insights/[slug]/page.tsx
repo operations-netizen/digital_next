@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import { insights, getInsight } from '@/lib/insights'
 import JsonLd from '@/components/seo/JsonLd'
@@ -118,10 +117,9 @@ export default function InsightArticlePage({
       {/* Foot */}
       <div className="shell mt-16 pb-28 sm:mt-24 sm:pb-40">
         <div className="mx-auto max-w-[68ch] border-t border-line pt-10">
-          <Eyebrow>Keep reading</Eyebrow>
           <Link
             href="/insights"
-            className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-300 ease-editorial hover:text-accent"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-300 ease-editorial hover:text-accent"
           >
             <span className="relative">
               All insights

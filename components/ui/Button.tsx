@@ -7,7 +7,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-ink text-bg hover:bg-accent',
-  ghost: 'border border-black/[0.08] text-ink hover:border-accent hover:text-accent',
+  // Secondary: a firm ink outline that fills to ink on hover (the arrow,
+  // if any, turns accent) - reads as a real button beside the primary.
+  ghost: 'border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-bg hover:[&>span]:text-[#A5A1FF]',
   light: 'border border-white/25 text-white hover:border-accent hover:text-accent',
 }
 

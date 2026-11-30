@@ -1,6 +1,5 @@
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
 
@@ -121,17 +120,14 @@ export default function CulturePage() {
   return (
     <>
       {/* 01 - Hero */}
-      <section className="pt-28 pb-16 sm:pt-32 sm:pb-16 lg:pt-28 lg:pb-16">
+      <section className="pt-28 pb-16 sm:pt-32 sm:pb-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-16">
         <div className="shell">
           <div className="grid gap-y-10 lg:grid-cols-12 lg:items-end lg:gap-x-16">
             <div className="lg:col-span-8">
-              <Reveal>
-                <Eyebrow>Culture</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h1"
                 trigger="mount"
-                className="display mt-8 max-w-[15ch] text-hero"
+                className="display max-w-[15ch] text-hero"
                 lines={[
                   <>What it feels like</>,
                   <>
@@ -158,8 +154,7 @@ export default function CulturePage() {
         <div className="shell">
           <div>
             <Reveal>
-              <Eyebrow>The shape of time here</Eyebrow>
-              <h2 className="display mt-6 max-w-[18ch] text-statement">
+              <h2 className="display max-w-[18ch] text-statement">
                 Responsibility arrives{' '}
                 <em className="italic text-accent">early</em>.
               </h2>
@@ -233,8 +228,7 @@ export default function CulturePage() {
       <section data-nav-dark className="bg-dark py-20 text-white sm:py-24 lg:py-32">
         <div className="shell">
           <Reveal>
-            <Eyebrow tone="light">How decisions happen</Eyebrow>
-            <h2 className="display mt-6 max-w-[18ch] text-statement text-white">
+            <h2 className="display max-w-[18ch] text-statement text-white">
               Close to the work,{' '}
               <em className="italic text-accent">made quickly</em>.
             </h2>
@@ -263,8 +257,7 @@ export default function CulturePage() {
           <div className="border-t border-line pt-10 sm:pt-14">
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-4">
-                <Eyebrow>How we communicate</Eyebrow>
-                <p className="mt-6 max-w-[30ch] text-lg leading-[1.75] text-muted">
+                <p className="max-w-[30ch] text-lg leading-[1.75] text-muted">
                   Most of what matters here is written. It makes us slower to
                   speak and faster to align.
                 </p>
@@ -288,8 +281,7 @@ export default function CulturePage() {
         <div className="shell">
           <div className="border-t border-line pt-10 sm:pt-14">
             <Reveal>
-              <Eyebrow>Behaviors, not values</Eyebrow>
-              <h2 className="display mt-6 max-w-[18ch] text-statement">
+              <h2 className="display max-w-[18ch] text-statement">
                 What quietly{' '}
                 <em className="italic text-accent">earns respect</em>.
               </h2>
@@ -317,8 +309,7 @@ export default function CulturePage() {
       <section data-nav-dark className="bg-dark py-20 text-white sm:py-24 lg:py-32">
         <div className="shell">
           <Reveal>
-            <Eyebrow tone="light">How people grow</Eyebrow>
-            <h2 className="display mt-6 max-w-[20ch] text-statement text-white">
+            <h2 className="display max-w-[20ch] text-statement text-white">
               Not titles.{' '}
               <em className="italic text-accent">Gravity</em>.
             </h2>
@@ -355,9 +346,6 @@ export default function CulturePage() {
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="shell">
           <div className="border-t border-line pt-10 sm:pt-14">
-            <Reveal>
-              <Eyebrow>Ideas we keep coming back to</Eyebrow>
-            </Reveal>
             <ul className="mt-10 max-w-[56.25rem]">
               {ideas.map((idea, i) => (
                 <Reveal key={idea} delay={(i % 3) * 0.05}>
@@ -383,9 +371,6 @@ export default function CulturePage() {
         className="bg-[#0B0D12] py-24 text-center text-white sm:py-32 lg:py-40"
       >
         <div className="shell">
-          <Reveal>
-            <Eyebrow tone="light">How it tends to feel</Eyebrow>
-          </Reveal>
           <div className="mx-auto mt-10 max-w-[26ch] space-y-8">
             {voices.map((v, i) => (
               <Reveal key={v} delay={i * 0.08}>
@@ -408,8 +393,7 @@ export default function CulturePage() {
         <div className="shell">
           <div className="border-t border-line pt-10 sm:pt-14">
             <Reveal>
-              <Eyebrow>What we celebrate</Eyebrow>
-              <h2 className="display mt-6 max-w-[18ch] text-statement">
+              <h2 className="display max-w-[18ch] text-statement">
                 The work itself,{' '}
                 <em className="italic text-accent">done well</em>.
               </h2>
@@ -455,12 +439,9 @@ export default function CulturePage() {
         />
         <div className="shell relative z-10">
           <div className="mx-auto flex max-w-[53.75rem] flex-col items-center">
-            <Reveal>
-              <Eyebrow tone="light">Join us</Eyebrow>
-            </Reveal>
             <TextReveal
               as="h2"
-              className="display mt-7 max-w-[18ch] text-[clamp(2.4rem,5.2vw,4.75rem)] font-light leading-[1.06] tracking-tightest text-white"
+              className="display max-w-[18ch] text-[clamp(2.4rem,5.2vw,4.75rem)] font-light leading-[1.06] tracking-tightest text-white"
               lines={[
                 <>If this sounds like</>,
                 <>

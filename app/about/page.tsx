@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/seo'
 import { withBase } from '@/lib/asset'
 import Link from 'next/link'
-import Eyebrow from '@/components/ui/Eyebrow'
 import Button from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
@@ -19,7 +18,6 @@ import LookingAhead from '@/components/about/LookingAhead'
 import { CONTACT_EMAIL } from '@/lib/site'
 import { companies } from '@/lib/companies'
 import { groupLeadership } from '@/lib/about'
-import { cell2then3 } from '@/components/ui/gridSpan'
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -76,17 +74,14 @@ export default function AboutPage() {
   return (
     <>
       {/* 01 - Opening */}
-      <section className="overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-28 lg:pb-20">
+      <section className="overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-16">
         <div className="shell">
           <div className="grid items-center gap-y-16 lg:grid-cols-[55fr_45fr] lg:gap-x-16">
             <div>
-              <Reveal>
-                <Eyebrow>About Digital Next</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h1"
                 trigger="mount"
-                className="display mt-8 text-hero [text-wrap:balance] lg:text-[clamp(2.5rem,4.2vw,4.125rem)]"
+                className="display text-hero [text-wrap:balance] lg:text-[clamp(2.5rem,4.2vw,4.125rem)]"
                 lines={[
                   <>We build brands</>,
                   <>
@@ -139,17 +134,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 02 - Why we exist (dark) - the thesis, stated once, quietly */}
-      <section data-nav-dark className="bg-dark py-16 text-white sm:py-20 lg:py-24">
-        <div className="shell">
-          <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+      {/* 02 - Why we exist (dark) - the thesis, then what patience means in
+          practice as three points across the band */}
+      <section data-nav-dark className="relative overflow-hidden bg-dark py-14 text-white sm:py-16 lg:py-20">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(79,70,255,0.18),transparent)]"
+        />
+        <div className="shell relative">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <Reveal>
-                <Eyebrow tone="light">Why we exist</Eyebrow>
-              </Reveal>
               <TextReveal
                 as="h2"
-                className="display mt-8 max-w-[14ch] text-statement text-white"
+                className="display max-w-[14ch] text-statement text-white"
                 lines={[
                   <>Patience is our</>,
                   <>
@@ -158,29 +155,66 @@ export default function AboutPage() {
                 ]}
               />
             </div>
-            <div className="relative lg:col-span-5 lg:col-start-8 lg:mt-[0.875rem]">
-              {/* Editorial divider between columns - a faint gradient line */}
-              <span
-                aria-hidden="true"
-                className="absolute -left-8 bottom-4 top-1 hidden w-px lg:block"
-                style={{
-                  background:
-                    'linear-gradient(to bottom, transparent, rgba(255,255,255,0.16), transparent)',
-                }}
-              />
-              <Reveal delay={0.15}>
-                <p className="max-w-[52ch] text-xl leading-snug text-white/85 [text-wrap:pretty] sm:text-2xl">
-                  Great internet businesses aren&rsquo;t made in a quarter. They
-                  compound quietly, year after year, long after the noise has
-                  moved on.
-                </p>
-                <p className="mt-7 max-w-[52ch] text-base leading-relaxed text-white/55 [text-wrap:pretty]">
-                  That&rsquo;s why we stay. We bring permanent capital and shared
-                  infrastructure, and give every brand the freedom to grow on its
-                  own terms.
-                </p>
+            <Reveal delay={0.15} className="lg:col-span-6 lg:pb-2">
+              <p className="max-w-[42ch] text-lg leading-[1.5] text-white [text-wrap:pretty] sm:text-[1.25rem]">
+                Great internet businesses aren&rsquo;t made in a quarter.{' '}
+                <span className="text-white/55">
+                  They compound quietly, year after year, long after the noise
+                  has moved on.
+                </span>
+              </p>
+            </Reveal>
+          </div>
+
+          {/* What patience means in practice */}
+          <div className="mt-10 grid border-t border-white/10 sm:grid-cols-3 lg:mt-12">
+            {[
+              {
+                title: 'Permanent capital',
+                note: 'No fund clock and no forced exit. We hold for the long term.',
+                icon: <path d="M12 12c-1.8-2.4-3.2-3.6-5-3.6a3.6 3.6 0 100 7.2c1.8 0 3.2-1.2 5-3.6zm0 0c1.8 2.4 3.2 3.6 5 3.6a3.6 3.6 0 100-7.2c-1.8 0-3.2 1.2-5 3.6z" />,
+              },
+              {
+                title: 'Shared infrastructure',
+                note: 'Capital, talent, and technology every brand can draw on.',
+                icon: (
+                  <>
+                    <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z" />
+                    <path d="M4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5" />
+                  </>
+                ),
+              },
+              {
+                title: 'Freedom to grow',
+                note: 'Each brand keeps its identity and grows on its own terms.',
+                icon: <path d="M4 17c3-1 5-5 8-7s5-2 8-6M14 4h6v6" />,
+              },
+            ].map((item, i) => (
+              <Reveal key={item.title} delay={0.1 + i * 0.1} className="h-full">
+                <div
+                  className={[
+                    'group relative h-full overflow-hidden py-6 transition-colors duration-[400ms] ease-editorial sm:px-7 sm:py-7',
+                    i > 0 ? 'border-t border-white/10 sm:border-l sm:border-t-0' : 'sm:pl-0',
+                  ].join(' ')}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-[500ms] ease-editorial group-hover:scale-x-100"
+                  />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[#A5A1FF] transition-[background-color,border-color,color] duration-[500ms] ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                      {item.icon}
+                    </svg>
+                  </span>
+                  <h3 className="mt-4 font-serif text-[1.25rem] font-light leading-tight tracking-tight text-white transition-transform duration-[500ms] ease-editorial group-hover:translate-x-1">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-[32ch] text-[0.875rem] leading-relaxed text-white/55 transition-colors duration-[500ms] group-hover:text-white/80">
+                    {item.note}
+                  </p>
+                </div>
               </Reveal>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -218,8 +252,7 @@ export default function AboutPage() {
                 </div>
               </Reveal>
               <Reveal className="lg:col-span-8 lg:col-start-5" delay={0.1}>
-                <Eyebrow>From the founder</Eyebrow>
-                <blockquote className="mt-6 font-serif text-[clamp(1.75rem,3vw,2.75rem)] font-light leading-[1.2] tracking-tight text-ink [text-wrap:balance]">
+                <blockquote className="font-serif text-[clamp(1.75rem,3vw,2.75rem)] font-light leading-[1.2] tracking-tight text-ink [text-wrap:balance]">
                   &ldquo;Great companies are built by great teams{' '}
                   <em className="italic text-accent">given time</em>. Our role is
                   to give them both - the platform to move faster, and the
@@ -247,9 +280,6 @@ export default function AboutPage() {
         <div className="shell">
           {/* Centred header over the symmetric capability panel. */}
           <div className="flex flex-col items-center border-t border-line pt-14 text-center sm:pt-16">
-            <Reveal>
-              <Eyebrow>How we build</Eyebrow>
-            </Reveal>
             <Reveal delay={0.08}>
               <h2 className="display mt-5 max-w-[22ch] text-statement [text-wrap:balance]">
                 Every brand inherits the{' '}
@@ -280,8 +310,7 @@ export default function AboutPage() {
                 two-line statement's bottom with the headline's. */}
             <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-stretch lg:gap-x-16">
               <Reveal className="lg:col-span-7 lg:flex lg:flex-col lg:items-start lg:justify-between">
-                <Eyebrow>The ecosystem</Eyebrow>
-                <h2 className="display mt-6 text-statement">
+                <h2 className="display text-statement">
                   Independent by design,
                   <br className="hidden sm:block" />{' '}
                   <em className="italic text-accent">stronger together</em>.
@@ -308,78 +337,82 @@ export default function AboutPage() {
               </Reveal>
             </div>
 
-            {/* Brand panel: one hairline grid (collapsed borders: container
-                top/left, cells right/bottom), 3-up on desktop. The logo leads
-                each cell in full colour at one optical size; the name is the
-                cell's (visually hidden) heading so it isn't printed twice.
-                Hover speaks the brand's own colour: a faint tint, a rule
-                drawn across the top, the logo lifting, the CTA tinting.
-                min-w-0: grid items default to min-width:auto. */}
-            <div className="mt-10 grid sm:grid-cols-4 lg:mt-12 lg:grid-cols-6">
-              {companies.map((c, i) => (
-                <Reveal key={c.id} delay={(i % 3) * 0.08} className={`h-full min-w-0 border-line ${cell2then3(i, companies.length)}`}>
-                  <a
-                    href={c.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${c.name} - ${c.category}. Visit website (opens in a new tab).`}
-                    className="group relative flex h-full flex-col px-6 py-7 outline-none transition-colors duration-500 ease-editorial hover:bg-[color-mix(in_srgb,var(--brand)_4%,white)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_4%,white)] sm:px-8 sm:py-8"
-                    style={{ '--brand': c.primaryColor } as React.CSSProperties}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                    />
+            {/* Brand cards: soft white cards (the card language used across
+                /about), 3 across with a short last row centred. The logo
+                leads each card in full colour; the name is a visually hidden
+                heading so it isn't printed twice. Hover speaks the brand's
+                own colour: the card lifts, a rule draws across the top, a
+                pool of that colour glows in the corner, the CTA tints. */}
+            <div className="mt-10 grid gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-12 lg:grid-cols-6">
+              {companies.map((c, i) => {
+                const n = companies.length
+                const smOdd = n % 2 === 1 && i === n - 1 ? 'sm:col-start-2' : ''
+                const rem = n % 3
+                const lgStart =
+                  rem > 0 && i === n - rem ? (rem === 2 ? 'lg:col-start-2' : 'lg:col-start-3') : 'lg:col-start-auto'
+                return (
+                  <Reveal key={c.id} delay={(i % 3) * 0.08} className={`h-full min-w-0 sm:col-span-2 ${smOdd} ${lgStart}`}>
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${c.name} - ${c.category}. Visit website (opens in a new tab).`}
+                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[linear-gradient(180deg,#FFFFFF,#F7F7FA)] p-6 shadow-[0_2px_8px_-4px_rgba(17,17,17,0.06)] outline-none transition-[transform,box-shadow,border-color] duration-[400ms] ease-editorial hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--brand)_35%,white)] hover:shadow-[0_28px_60px_-30px_rgba(17,17,17,0.35)] focus-visible:ring-2 focus-visible:ring-accent/50 sm:p-7"
+                      style={{ '--brand': c.primaryColor } as React.CSSProperties}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-0 transition-opacity duration-500 ease-editorial group-hover:opacity-100"
+                        style={{ background: `radial-gradient(closest-side, ${c.primaryColor}33, transparent)` }}
+                      />
 
-                    {/* Logo + number */}
-                    <div className="flex h-12 items-center justify-between gap-4">
-                      {c.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={withBase(c.logo)}
-                          alt=""
-                          loading="lazy"
-                          width={c.logoWidth}
-                          height={c.logoHeight}
-                          className={`w-auto object-contain object-left transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 ${
-                            c.id === 'digital-web-solutions'
-                              ? 'max-h-12 max-w-[6rem]'
-                              : 'max-h-7 max-w-[10rem]'
-                          }`}
-                        />
-                      ) : (
-                        <span className="whitespace-nowrap font-serif text-[1.5rem] leading-none tracking-tight text-ink transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5">
-                          {c.name}
+                      <div className="relative flex h-12 items-center">
+                        {c.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={withBase(c.logo)}
+                            alt=""
+                            loading="lazy"
+                            width={c.logoWidth}
+                            height={c.logoHeight}
+                            className={`w-auto object-contain object-left transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 ${
+                              c.id === 'digital-web-solutions' ? 'max-h-12 max-w-[6rem]' : 'max-h-7 max-w-[10rem]'
+                            }`}
+                          />
+                        ) : (
+                          <span className="whitespace-nowrap font-serif text-[1.5rem] leading-none tracking-tight text-ink">
+                            {c.name}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="sr-only">{c.name}</h3>
+                      <span className="relative mt-6 block font-mono text-[0.625rem] uppercase tracking-meta text-[var(--brand)]">
+                        {c.category}
+                      </span>
+                      <p className="relative mt-2.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
+                        {c.description}
+                      </p>
+
+                      <div className="relative mt-auto flex items-center justify-between gap-6 border-t border-line pt-5">
+                        <span className="font-mono text-[0.625rem] uppercase tracking-meta text-muted">
+                          {c.founded ? `Est. ${c.founded}` : c.status ?? 'In development'}
                         </span>
-                      )}
-                      <span className="self-start font-mono text-[0.6875rem] tabular-nums tracking-meta text-[var(--brand)]">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    <h3 className="sr-only">{c.name}</h3>
-                    <span className="mt-6 block font-mono text-[0.625rem] uppercase tracking-meta text-muted">
-                      {c.category}
-                    </span>
-                    <p className="mt-2.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
-                      {c.description}
-                    </p>
-
-                    {/* Footer rail - aligned across the row via mt-auto */}
-                    <div className="mt-auto flex items-center justify-between gap-6 pt-6">
-                      <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted/70">
-                        {c.founded ? `Est. ${c.founded}` : c.status ?? 'In development'}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-ink/70 transition-colors duration-500 ease-editorial group-hover:text-[var(--brand)]">
-                        Visit
-                        <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                          &#8599;
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3.5 py-1.5 text-[0.8125rem] font-medium text-ink transition-[background-color,border-color,color] duration-500 ease-editorial group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
+                          Visit
+                          <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                            &#8599;
+                          </span>
                         </span>
-                      </span>
-                    </div>
-                  </a>
-                </Reveal>
-              ))}
+                      </div>
+                    </a>
+                  </Reveal>
+                )
+              })}
             </div>
 
             {/* Shared foundation - the base the brands stand on: a tinted
@@ -443,8 +476,7 @@ export default function AboutPage() {
       <section data-nav-dark className="bg-dark py-14 text-white sm:py-16 lg:py-20">
         <div className="shell">
           <Reveal>
-            <Eyebrow tone="light">How we operate</Eyebrow>
-            <h2 className="display mt-6 max-w-[18ch] text-statement text-white">
+            <h2 className="display max-w-[18ch] text-statement text-white">
               Four principles we{' '}
               <em className="italic text-accent">don't compromise</em>.
             </h2>
@@ -509,12 +541,9 @@ export default function AboutPage() {
 
         <div className="shell relative z-10">
           <div className="mx-auto flex max-w-[55rem] flex-col items-center">
-            <Reveal>
-              <Eyebrow tone="light">What&rsquo;s next</Eyebrow>
-            </Reveal>
             <TextReveal
               as="h2"
-              className="display mt-9 max-w-[18ch] text-[clamp(3rem,6.5vw,6rem)] font-light leading-[1.04] tracking-tightest text-white"
+              className="display max-w-[18ch] text-[clamp(3rem,6.5vw,6rem)] font-light leading-[1.04] tracking-tightest text-white"
               lines={[
                 <>Let&rsquo;s build what&rsquo;s</>,
                 <>
