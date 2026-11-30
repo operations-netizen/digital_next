@@ -122,7 +122,7 @@ export default function EcosystemOrbit() {
       {/* Rings: just two - the outer one in ink and an accent ring hugging
           the hub - so the cards carry the composition. */}
       <div className="absolute inset-0 rounded-full border border-ink/[0.12]" />
-      <div className="absolute inset-[36%] rounded-full border border-accent/40" />
+      <div className="absolute inset-[34%] rounded-full border border-accent/40" />
 
       <div className="absolute inset-0" style={spinStyle()}>
         <svg
@@ -270,7 +270,7 @@ export default function EcosystemOrbit() {
           initial={reduce ? false : { opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex h-28 w-28 items-center justify-center rounded-full bg-[linear-gradient(180deg,#6A62FF,#4F46FF)] text-white shadow-[0_32px_80px_-20px_rgba(79,70,255,0.75),0_12px_30px_-12px_rgba(17,17,17,0.35)] sm:h-32 sm:w-32 md:h-36 md:w-36">
+          className="relative flex h-32 w-32 items-center justify-center rounded-full bg-[linear-gradient(180deg,#6A62FF,#4F46FF)] text-white shadow-[0_32px_80px_-20px_rgba(79,70,255,0.75),0_12px_30px_-12px_rgba(17,17,17,0.35)] sm:h-36 sm:w-36 md:h-40 md:w-40">
           <span aria-hidden="true" className="absolute -inset-2.5 rounded-full border border-accent/35" />
           {!reduce && (
             <span className="absolute -inset-2.5 animate-pulse rounded-full ring-1 ring-accent/45" />
@@ -283,7 +283,7 @@ export default function EcosystemOrbit() {
             alt="Digital Next"
             width={565}
             height={120}
-            className="relative h-auto w-[5.25rem] [filter:brightness(0)_invert(1)] sm:w-[5.75rem] md:w-[6.25rem]"
+            className="relative h-auto w-[6rem] [filter:brightness(0)_invert(1)] sm:w-[6.5rem] md:w-[7rem]"
           />
         </motion.div>
       </div>
