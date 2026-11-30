@@ -414,11 +414,12 @@ export default function CareersPage() {
               </h2>
             </Reveal>
 
-            {/* Brand panel - the /about ecosystem treatment: one hairline grid,
-                3-up, logo leading in full colour at one optical size (name kept
-                as an sr-only heading), category, what the brand does, then a
-                footer rail. Hover speaks the brand's own colour: faint tint,
-                rule drawn across the top, logo lifting, CTA tinting. */}
+            {/* Brand panel - one hairline grid, 3-up. Each cell leads with a
+                logo band lightly tinted in the brand's own colour (number in
+                its corner), then the career category, one line of what the
+                brand does (a fixed 3-line slot so rows align) and a footer
+                rail. Hover speaks the brand's colour: the band deepens, a
+                rule draws across the top, the logo lifts, the CTA fills. */}
             <div className="mt-10 grid sm:mt-12 sm:grid-cols-4 lg:grid-cols-6">
               {companies.map((c, i) => {
                 const cc = companyCareers[c.id]
@@ -429,19 +430,16 @@ export default function CareersPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${c.name} - ${cc.label}. View opportunities (opens in a new tab).`}
-                      className="group relative flex h-full flex-col overflow-hidden px-6 py-7 outline-none transition-colors duration-500 ease-editorial hover:bg-[color-mix(in_srgb,var(--brand)_4%,white)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_4%,white)] sm:px-8 sm:py-8"
+                      className="group relative flex h-full flex-col overflow-hidden outline-none"
                       style={{ '--brand': c.primaryColor } as React.CSSProperties}
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                        className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-[var(--brand)] transition-transform duration-500 ease-editorial group-hover:scale-x-100 group-focus-visible:scale-x-100"
                       />
-                      {/* a pool of the brand's own colour, top right, on hover */}
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_22%,transparent),color-mix(in_srgb,var(--brand)_6%,transparent)_55%,transparent)] opacity-0 transition-opacity duration-700 ease-editorial group-hover:opacity-100 group-focus-visible:opacity-100"
-                      />
-                      <div className="relative flex h-12 items-center justify-between gap-4">
+
+                      {/* Logo band */}
+                      <div className="relative flex h-28 items-center justify-between gap-4 border-b border-line bg-[color-mix(in_srgb,var(--brand)_3%,#FBFBFD)] px-6 transition-colors duration-500 ease-editorial group-hover:bg-[color-mix(in_srgb,var(--brand)_8%,white)] group-focus-visible:bg-[color-mix(in_srgb,var(--brand)_8%,white)] sm:h-32 sm:px-8">
                         {c.logo ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -450,7 +448,7 @@ export default function CareersPage() {
                             loading="lazy"
                             width={c.logoWidth}
                             height={c.logoHeight}
-                            className={`w-auto object-contain object-left transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 ${
+                            className={`w-auto object-contain object-left transition-transform duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:scale-[1.03] ${
                               c.id === 'digital-web-solutions' ? 'max-h-12 max-w-[6rem]' : 'max-h-7 max-w-[10rem]'
                             }`}
                           />
@@ -459,47 +457,33 @@ export default function CareersPage() {
                             {c.name}
                           </span>
                         )}
-                        <span className="self-start font-mono text-[0.6875rem] tabular-nums tracking-meta text-[var(--brand)]">
+                        <span className="self-start pt-5 font-mono text-[0.6875rem] tabular-nums tracking-meta text-[var(--brand)] sm:pt-6">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                       </div>
 
-                      <h3 className="sr-only">{c.name}</h3>
-                      <span className="relative mt-6 block font-mono text-[0.625rem] uppercase tracking-meta text-muted">
-                        {cc.label}
-                      </span>
-                      {/* the brand's one-line mission, as its headline */}
-                      <p className="relative mt-3 font-serif text-[1.375rem] font-normal leading-snug tracking-tight text-ink">
-                        {c.mission}
-                      </p>
-                      <p className="relative mt-2.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75">
-                        {c.description}
-                      </p>
-                      <div className="relative mt-5 flex flex-wrap gap-1.5">
-                        {c.tags.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-full border border-line bg-white/70 px-2.5 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted transition-colors duration-500 ease-editorial group-hover:border-[color-mix(in_srgb,var(--brand)_35%,white)] group-hover:text-ink/75"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="relative mt-auto pt-6">
-                      <div className="flex items-center justify-between gap-6 border-t border-line pt-5">
-                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted/70">
-                          {c.founded ? `Est. ${c.founded}` : c.status ?? 'In development'}
+                      <div className="flex flex-1 flex-col px-6 py-7 sm:px-8 sm:py-8">
+                        <h3 className="sr-only">{c.name}</h3>
+                        <span className="block font-mono text-[0.625rem] uppercase tracking-meta text-[color-mix(in_srgb,var(--brand)_55%,#666666)]">
+                          {cc.label}
                         </span>
-                        <span className="inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-ink/75 transition-colors duration-500 ease-editorial group-hover:text-[var(--brand)]">
-                          View opportunities
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-white text-ink transition-[background-color,border-color,color] duration-500 ease-editorial group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
-                            <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-px group-hover:translate-x-px">
-                              &#8599;
+                        <p className="mb-6 mt-3 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-muted transition-colors duration-500 ease-editorial group-hover:text-ink/75 sm:min-h-[4.8em]">
+                          {c.description}
+                        </p>
+
+                        <div className="mt-auto flex items-center justify-between gap-6 border-t border-line pt-5">
+                          <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted/70">
+                            {c.founded ? `Est. ${c.founded}` : c.status ?? 'In development'}
+                          </span>
+                          <span className="inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-ink/75 transition-colors duration-500 ease-editorial group-hover:text-[var(--brand)]">
+                            View opportunities
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-white text-ink transition-[background-color,border-color,color] duration-500 ease-editorial group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
+                              <span className="transition-transform duration-500 ease-editorial group-hover:-translate-y-px group-hover:translate-x-px">
+                                &#8599;
+                              </span>
                             </span>
                           </span>
-                        </span>
-                      </div>
+                        </div>
                       </div>
                     </a>
                   </Reveal>
