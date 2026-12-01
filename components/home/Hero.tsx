@@ -56,10 +56,8 @@ export default function Hero() {
             ]}
           />
 
-          {/* Label sits under the headline, introducing the copy below it */}
-
           <motion.p
-            className="max-w-[34rem] text-base leading-[1.7] text-muted sm:text-lg"
+            className="mt-6 max-w-[32rem] text-[0.9375rem] leading-[1.7] text-muted sm:text-base"
             {...fade(0.7)}
           >
             We build and scale exceptional internet businesses across AI, SaaS,
