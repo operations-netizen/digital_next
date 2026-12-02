@@ -22,7 +22,7 @@ import PhotoTile from '@/components/gallery/PhotoTile'
 const INTERVAL = 5000
 const byImage = (src: string) => lifeFrames.findIndex((f) => f.image === `/life/${src}.jpg`)
 
-const SLIDES = ['team-outside', 'on-stage', 'book-launch-office', 'office-breakout', 'dws-booth', 'summit-conversation'].map(byImage)
+const SLIDES = ['team-outside', 'book-launch-office', 'office-breakout', 'dws-booth', 'summit-conversation'].map(byImage)
 
 type Chapter = {
   id: string
@@ -45,12 +45,11 @@ const CHAPTERS: Chapter[] = [
     copy: "Summits, stages and booths: where our brands share what they've learned and meet the people they build for. Most recently, SEO Mastery Summit 2026.",
     grid: 'sm:grid-cols-2 sm:auto-rows-[14rem]',
     photos: [
-      { src: 'on-stage', cls: 'sm:row-span-2', pos: 'object-[50%_40%]' },
       { src: 'dws-booth', cls: 'sm:row-span-2' },
-      { src: 'summit-conversation', cls: 'sm:col-span-2' },
       { src: 'dws-booth-duo', cls: 'sm:row-span-2' },
-      { src: 'dws-booth-guest', cls: 'sm:row-span-2' },
-      { src: 'summit-talk', cls: 'sm:col-span-2' },
+      { src: 'summit-conversation', cls: 'sm:col-span-2' },
+      { src: 'dws-booth-guest', pos: 'object-[50%_35%]' },
+      { src: 'summit-talk' },
     ],
   },
   {

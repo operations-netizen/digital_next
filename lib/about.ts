@@ -115,7 +115,6 @@ export interface LifeFrame {
 
 export const lifeFrames: LifeFrame[] = [
   { caption: 'The whole team, outside the office', tag: 'Office', image: '/life/team-outside.jpg', shape: 'feature' },
-  { caption: 'On stage: winning AI visibility', tag: 'Events', image: '/life/on-stage.jpg', shape: 'tall' },
   { caption: 'Launching Digital PR Unfiltered', tag: 'Launches', image: '/life/book-launch-portrait.jpg', shape: 'tall' },
   { caption: 'The office floor', tag: 'Office', image: '/life/office-floor.jpg', shape: 'wide' },
   { caption: 'The DWS booth', tag: 'Events', image: '/life/dws-booth.jpg', shape: 'tall' },
