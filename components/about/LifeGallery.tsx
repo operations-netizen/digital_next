@@ -10,16 +10,17 @@ import { lifeFrames } from '@/lib/about'
 /**
  * /about preview of life at Digital Next: one photo of each kind - community,
  * launches, exhibitions, workspace, plus the CollabX floor. Three columns on
- * desktop: three single tiles across the top, then the workspace tile and
- * the CollabX floor as a wide tile across the bottom right. Each carries
- * its kind as a small glass pill; the full set lives on /gallery.
+ * desktop: three single tiles across the top, then a tall workspace tile
+ * and the CollabX floor at two rows by two columns, so the whole room
+ * (wall logo to front row) stays in frame. Each carries its kind as a
+ * small glass pill; the full set lives on /gallery.
  */
 const PREVIEW: { image: string; kind: string; cls: string; pos?: string }[] = [
   { image: '/life/team-outside.jpg', kind: 'Community', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1', pos: 'object-[50%_65%]' },
   { image: '/life/book-launch-office.jpg', kind: 'Launches', cls: 'lg:col-start-2 lg:row-start-1', pos: 'object-[50%_55%]' },
-  { image: '/life/office-breakout.jpg', kind: 'Workspace', cls: 'lg:col-start-1 lg:row-start-2', pos: 'object-[50%_60%]' },
+  { image: '/life/office-breakout.jpg', kind: 'Workspace', cls: 'lg:col-start-1 lg:row-start-2 lg:row-span-2', pos: 'object-[50%_60%]' },
   { image: '/life/dws-booth.jpg', kind: 'Exhibitions', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1', pos: 'object-[50%_40%]' },
-  { image: '/life/collabx-desks.jpg', kind: 'CollabX', cls: 'sm:col-span-2 lg:col-span-2 lg:col-start-2 lg:row-start-2', pos: 'object-[50%_32%]' },
+  { image: '/life/collabx-desks.jpg', kind: 'CollabX', cls: 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:col-start-2 lg:row-start-2' },
 ]
 const frames = PREVIEW.map((p) => lifeFrames.find((f) => f.image === p.image)!)
 
