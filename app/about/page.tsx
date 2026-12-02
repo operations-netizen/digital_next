@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
 import TextReveal from '@/components/ui/TextReveal'
-import CountUp from '@/components/ui/CountUp'
 import AboutHeroVisual from '@/components/home/AboutHeroVisual'
 import SharedPlatform from '@/components/home/SharedPlatform'
 import AboutStats from '@/components/about/AboutStats'
@@ -305,9 +304,6 @@ export default function AboutPage() {
       <section className="pb-14 sm:pb-16 lg:pb-20">
         <div className="shell">
           <div>
-            {/* Symmetric header (same as /how-we-build): both columns share a
-                height - the figure block's top lines up with the eyebrow, the
-                two-line statement's bottom with the headline's. */}
             <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-stretch lg:gap-x-16">
               <Reveal className="lg:col-span-7 lg:flex lg:flex-col lg:items-start lg:justify-between">
                 <h2 className="display text-statement">
@@ -315,25 +311,6 @@ export default function AboutPage() {
                   <br className="hidden sm:block" />{' '}
                   <em className="italic text-accent">stronger together</em>.
                 </h2>
-              </Reveal>
-              <Reveal className="lg:col-span-5 lg:col-start-8 lg:flex lg:flex-col lg:justify-between" delay={0.12}>
-                <div className="flex items-end gap-5 border-b border-line pb-6">
-                  <span className="font-serif text-[clamp(3rem,5vw,4.5rem)] font-light leading-[0.8] tracking-tightest text-ink tabular-nums">
-                    <CountUp value={companies.length} />
-                  </span>
-                  <span className="pb-1 font-mono text-[0.6875rem] uppercase leading-[1.7] tracking-meta text-muted">
-                    Independent
-                    <br />
-                    brands
-                  </span>
-                </div>
-                <p className="mt-6 text-lg leading-relaxed text-muted">
-                  <span className="text-ink">Shared</span> capital, technology,
-                  and infrastructure.
-                  <br />
-                  <span className="text-ink">Independent</span> brands, teams,
-                  and roadmaps.
-                </p>
               </Reveal>
             </div>
 
