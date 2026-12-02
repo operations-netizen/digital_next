@@ -9,18 +9,19 @@ import { lifeFrames } from '@/lib/about'
 
 /**
  * /about preview of life at Digital Next: one photo of each kind - community,
- * keynotes, launches, workspace, exhibitions, plus the CollabX floor - set
- * symmetrically: two tall shots (stage, CollabX) in the middle, a stacked
- * pair either side. Each carries its kind as a small glass pill; the full
- * set lives on /gallery.
+ * keynotes, launches, workspace, exhibitions, plus the CollabX floor. Four
+ * columns on desktop: the tall stage shot in column two, single tiles
+ * around it, and the CollabX floor as a wide tile across the bottom right.
+ * Each carries its kind as a small glass pill; the full set lives on
+ * /gallery.
  */
 const PREVIEW: { image: string; kind: string; cls: string; pos?: string }[] = [
   { image: '/life/team-outside.jpg', kind: 'Community', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1', pos: 'object-[50%_65%]' },
   { image: '/life/on-stage.jpg', kind: 'Keynotes', cls: 'sm:row-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1', pos: 'object-[50%_40%]' },
-  { image: '/life/book-launch-office.jpg', kind: 'Launches', cls: 'lg:col-start-4 lg:row-start-1', pos: 'object-[50%_55%]' },
+  { image: '/life/book-launch-office.jpg', kind: 'Launches', cls: 'lg:col-start-3 lg:row-start-1', pos: 'object-[50%_55%]' },
   { image: '/life/office-breakout.jpg', kind: 'Workspace', cls: 'lg:col-start-1 lg:row-start-2', pos: 'object-[50%_60%]' },
-  { image: '/life/dws-booth.jpg', kind: 'Exhibitions', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-2', pos: 'object-[50%_40%]' },
-  { image: '/life/collabx-desks.jpg', kind: 'CollabX', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1', pos: 'object-[42%_50%]' },
+  { image: '/life/dws-booth.jpg', kind: 'Exhibitions', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-1', pos: 'object-[50%_40%]' },
+  { image: '/life/collabx-desks.jpg', kind: 'CollabX', cls: 'sm:col-span-2 lg:col-span-2 lg:col-start-3 lg:row-start-2', pos: 'object-[50%_32%]' },
 ]
 const frames = PREVIEW.map((p) => lifeFrames.find((f) => f.image === p.image)!)
 
@@ -47,7 +48,7 @@ export default function LifeGallery() {
           </Reveal>
         </div>
 
-        <ul className="mt-10 grid auto-rows-[15rem] grid-cols-1 gap-3 sm:mt-12 sm:auto-rows-[13rem] sm:grid-cols-2 sm:gap-4 lg:auto-rows-[16rem] lg:grid-cols-[1.3fr_1fr_1fr_1.3fr] lg:gap-5">
+        <ul className="mt-10 grid auto-rows-[15rem] grid-cols-1 gap-3 sm:mt-12 sm:auto-rows-[13rem] sm:grid-cols-2 sm:gap-4 lg:auto-rows-[16rem] lg:grid-cols-[1.3fr_1fr_1.3fr_1.3fr] lg:gap-5">
           {PREVIEW.map((p, i) => (
             <Reveal as="li" key={p.image} delay={0.06 * i} className={`h-full ${p.cls}`}>
               <PhotoTile frame={frames[i]} kind={p.kind} pos={p.pos} onOpen={() => setOpen(i)} />
