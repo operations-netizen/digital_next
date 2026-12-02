@@ -15,7 +15,7 @@ import { lifeFrames } from '@/lib/about'
  * glass pill; the full set lives on /gallery.
  */
 const PREVIEW: { image: string; kind: string; cls: string; pos?: string }[] = [
-  { image: '/life/collabx-desks.jpg', kind: 'CollabX', cls: 'sm:col-span-2 sm:row-span-2 lg:col-start-1 lg:row-start-1' },
+  { image: '/life/collabx-floor.jpg', kind: 'CollabX', cls: 'sm:col-span-2 sm:row-span-2 lg:col-start-1 lg:row-start-1', pos: 'object-[0%_50%]' },
   { image: '/life/team-outside.jpg', kind: 'Community', cls: 'sm:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1', pos: 'object-[50%_65%]' },
   { image: '/life/book-launch-office.jpg', kind: 'Launches', cls: 'lg:col-start-4 lg:row-start-1', pos: 'object-[50%_55%]' },
   { image: '/life/office-breakout.jpg', kind: 'Workspace', cls: 'lg:col-start-4 lg:row-start-2', pos: 'object-[50%_60%]' },
