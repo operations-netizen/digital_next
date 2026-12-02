@@ -51,10 +51,10 @@ const showcase: Record<
   wytlabs: {
     category: 'Full-Service Marketing (US)',
     description:
-      'A full-service marketing agency catering exclusively to eCommerce, SaaS, and healthcare brands in the United States. Specializations include SEO, email marketing automation, paid ads, and web development.',
+      'A full-service marketing agency catering exclusively to eCommerce brands in the United States. Specializations include SEO, email marketing automation, paid ads, and web development.',
     facts: [
       { label: 'Market', value: 'United States' },
-      { label: 'Clients', value: 'eCommerce, SaaS & healthcare' },
+      { label: 'Clients', value: 'eCommerce brands' },
       { label: 'Services', value: 'SEO & paid ads' },
     ],
     logoMax: 'h-9',
@@ -126,7 +126,7 @@ const platform: { no: string; name: string; note: string; icon: React.ReactNode 
   {
     no: '04',
     name: 'Operations',
-    note: 'Finance, legal, and operations.',
+    note: 'Finance, legal, resource planning, management, and operations.',
     icon: (
       <>
         <path d="M4 7h16M4 12h16M4 17h16" />

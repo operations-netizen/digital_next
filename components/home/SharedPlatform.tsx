@@ -10,20 +10,20 @@ type Key =
   | 'engineering'
   | 'hiring'
   | 'operations'
-  | 'marketing'
+  | 'rnd'
   | 'leadership'
   | 'global'
   | 'technology'
 
 const capabilities: { no: string; title: string; desc: string; key: Key }[] = [
   { no: '01', title: 'Capital', desc: 'Patient funding for decade-long bets.', key: 'capital' },
-  { no: '02', title: 'Engineering', desc: 'Shared infrastructure and platforms.', key: 'engineering' },
-  { no: '03', title: 'Hiring', desc: 'A recruitment engine for every brand.', key: 'hiring' },
-  { no: '04', title: 'Operations', desc: 'Finance, legal, and operations.', key: 'operations' },
-  { no: '05', title: 'Marketing', desc: 'Demand generation at scale.', key: 'marketing' },
-  { no: '06', title: 'Leadership', desc: 'Operators who have built before.', key: 'leadership' },
-  { no: '07', title: 'Global network', desc: 'Clients, partners, and talent.', key: 'global' },
-  { no: '08', title: 'Shared technology', desc: 'AI, data, and internal tooling.', key: 'technology' },
+  { no: '02', title: 'Leadership', desc: 'Operators who have built before.', key: 'leadership' },
+  { no: '03', title: 'Shared technology', desc: 'AI, data, and internal tooling.', key: 'technology' },
+  { no: '04', title: 'Global network', desc: 'Clients, partners, and talent.', key: 'global' },
+  { no: '05', title: 'Operations', desc: 'Finance, legal, resource planning, management, and operations.', key: 'operations' },
+  { no: '06', title: 'Hiring', desc: 'A recruitment engine for every brand.', key: 'hiring' },
+  { no: '07', title: 'Engineering', desc: 'Shared infrastructure and platforms.', key: 'engineering' },
+  { no: '08', title: 'R&D', desc: 'Research, experiments, and new products.', key: 'rnd' },
 ]
 
 function Icon({ k }: { k: Key }) {
@@ -69,12 +69,12 @@ function Icon({ k }: { k: Key }) {
           <path d="M3.5 13 12 17l8.5-4" />
         </svg>
       )
-    case 'marketing':
+    case 'rnd':
+      // a flask
       return (
         <svg {...p}>
-          <path d="M4 10v4l10 4V6L4 10Z" />
-          <path d="M14 8.5a3.5 3.5 0 0 1 0 7" />
-          <path d="M7 14.5V18a1.5 1.5 0 0 0 3 0v-1.2" />
+          <path d="M9.5 3.5h5M10.5 3.5v5.2L5 18.2a1.5 1.5 0 0 0 1.3 2.3h11.4a1.5 1.5 0 0 0 1.3-2.3l-5.5-9.5V3.5" />
+          <path d="M7.4 14.5h9.2" />
         </svg>
       )
     case 'leadership':

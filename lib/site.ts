@@ -64,7 +64,7 @@ export const timeline = [
   { year: '2006', title: 'Origins', body: 'Digital Web Solutions Pvt. Ltd. is founded in India - the first and still the largest brand in the group, and the start of an agency for agencies.' },
   { year: '2012', title: 'Australia & New Zealand', body: 'SmegoWeb launches, taking the full-service agency model to SMBs across the ANZ market.' },
   { year: '2015', title: 'First product', body: 'RankWatch is introduced, moving the group beyond services into proprietary SaaS.' },
-  { year: '2019', title: 'United States', body: 'Wytlabs is founded to serve US eCommerce, SaaS, and healthcare brands.' },
+  { year: '2019', title: 'United States', body: 'Wytlabs is founded to serve US eCommerce brands.' },
   { year: '2025', title: 'New platforms', body: 'CollabX launches into influencer and partnership management, and enters a high-growth scale-up phase.' },
   { year: '2026', title: 'One group, five brands', body: 'The group takes the Digital Next name across five brands, four countries, and 450+ people.' },
   { year: 'Next', title: "Building what's next", body: 'The next decade of internet businesses - founded, built, and scaled.' },

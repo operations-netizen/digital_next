@@ -63,7 +63,7 @@ const principles = [
 const platformPillars = [
   { name: 'Capital', note: 'Patient, long-term funding.' },
   { name: 'Technology', note: 'Shared tools and platforms.' },
-  { name: 'Infrastructure', note: 'Finance, legal, and operations.' },
+  { name: 'Infrastructure', note: 'Finance, legal, resource planning, management, and operations.' },
   { name: 'Talent', note: 'Hiring and leadership.' },
 ]
 
@@ -357,7 +357,7 @@ export default function AboutPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${c.name} - ${c.category}. Visit website (opens in a new tab).`}
-                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[linear-gradient(180deg,#FFFFFF,#F7F7FA)] p-6 shadow-[0_2px_8px_-4px_rgba(17,17,17,0.06)] outline-none transition-[transform,box-shadow,border-color] duration-[400ms] ease-editorial hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--brand)_35%,white)] hover:shadow-[0_28px_60px_-30px_rgba(17,17,17,0.35)] focus-visible:ring-2 focus-visible:ring-accent/50 sm:p-7"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[linear-gradient(180deg,#FFFFFF,#F7F7FA)] p-6 shadow-[0_2px_8px_-4px_rgba(17,17,17,0.06)] outline-none transition-[transform,box-shadow,border-color] duration-[400ms] ease-editorial hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--brand)_35%,white)] hover:shadow-[0_28px_60px_-30px_rgba(17,17,17,0.35),0_0_3.5rem_-0.25rem_color-mix(in_srgb,var(--brand)_38%,transparent),0_0_0_1px_color-mix(in_srgb,var(--brand)_18%,transparent)] focus-visible:ring-2 focus-visible:ring-accent/50 sm:p-7"
                       style={{ '--brand': c.primaryColor } as React.CSSProperties}
                     >
                       <span
@@ -367,7 +367,7 @@ export default function AboutPage() {
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-0 transition-opacity duration-500 ease-editorial group-hover:opacity-100"
-                        style={{ background: `radial-gradient(closest-side, ${c.primaryColor}33, transparent)` }}
+                        style={{ background: `radial-gradient(closest-side, ${c.primaryColor}4D, ${c.primaryColor}14 55%, transparent)` }}
                       />
 
                       <div className="relative flex h-12 items-center">

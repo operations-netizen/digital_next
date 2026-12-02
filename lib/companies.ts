@@ -87,7 +87,7 @@ export const companies: Company[] = [
     category: 'Full-Service Marketing (US)',
     tags: ['Agency', 'SEO'],
     description:
-      'Full-service marketing for eCommerce, SaaS, and healthcare brands in the United States.',
+      'Full-service marketing for eCommerce brands in the United States.',
     mission: 'Growth engineered for US brands.',
     founded: '2019',
     industry: 'Marketing Agency',
@@ -96,7 +96,7 @@ export const companies: Company[] = [
     logo: '/logos/wytlabs.png',
     logoWidth: 237,
     logoHeight: 38,
-    primaryColor: '#7C3AED', // purple
+    primaryColor: '#FF5F29', // Wytlabs brand orange (--orange on wytlabs.com)
   },
   {
     id: 'collabx',

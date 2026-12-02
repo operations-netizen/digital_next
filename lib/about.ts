@@ -114,7 +114,7 @@ export interface LifeFrame {
 }
 
 export const lifeFrames: LifeFrame[] = [
-  { caption: 'SEO Mastery Summit 2026', tag: 'Events', image: '/life/summit-team.jpg', shape: 'feature' },
+  { caption: 'The whole team, outside the office', tag: 'Office', image: '/life/team-outside.jpg', shape: 'feature' },
   { caption: 'On stage: winning AI visibility', tag: 'Events', image: '/life/on-stage.jpg', shape: 'tall' },
   { caption: 'Launching Digital PR Unfiltered', tag: 'Launches', image: '/life/book-launch-portrait.jpg', shape: 'tall' },
   { caption: 'The office floor', tag: 'Office', image: '/life/office-floor.jpg', shape: 'wide' },
@@ -123,6 +123,7 @@ export const lifeFrames: LifeFrame[] = [
   { caption: 'At the booth', tag: 'Events', image: '/life/dws-booth-duo.jpg', shape: 'tall' },
   { caption: 'Book launch at the office', tag: 'Launches', image: '/life/book-launch-office.jpg', shape: 'tall' },
   { caption: 'Between sprints', tag: 'Office', image: '/life/office-breakout.jpg', shape: 'wide' },
+  { caption: 'Halloween at the office', tag: 'Office', image: '/life/office-halloween.jpg', shape: 'wide' },
   { caption: 'Talking shop', tag: 'Events', image: '/life/summit-talk.jpg', shape: 'wide' },
   { caption: 'Meeting the community', tag: 'Events', image: '/life/dws-booth-guest.jpg', shape: 'tall' },
 ]
