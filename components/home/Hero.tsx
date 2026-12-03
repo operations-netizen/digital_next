@@ -9,12 +9,6 @@ import EcosystemOrbit from './EcosystemOrbit'
 export default function Hero() {
   const reduce = useReducedMotion()
 
-  const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: reduce ? 0 : delay, duration: 0.8, ease: [0.16, 1, 0.3, 1] as const },
-  })
-
   return (
     <section className="relative overflow-hidden">
       {/* Oversized background typography (~2-3% opacity). Sized in vw up to
@@ -56,23 +50,29 @@ export default function Hero() {
             ]}
           />
 
-          <motion.p
-            className="mt-6 max-w-[32rem] text-[0.9375rem] leading-[1.7] text-muted sm:text-base"
-            {...fade(0.7)}
+          {/* CSS fade (globals.css .anim-fade-rise), not Framer: this
+              paragraph is the mobile LCP element and must paint without
+              waiting for hydration. */}
+          <p
+            className="anim-fade-rise mt-6 max-w-[32rem] text-[0.9375rem] leading-[1.7] text-muted sm:text-base"
+            style={{ animationDelay: '0.7s' }}
           >
             We build and scale exceptional internet businesses across AI, SaaS,
             SEO, and digital marketing-creating long-term value through
             shared technology, talent, and operational excellence.
-          </motion.p>
+          </p>
 
-          <motion.div className="mt-10 flex flex-wrap gap-5" {...fade(0.82)}>
+          <div
+            className="anim-fade-rise mt-10 flex flex-wrap gap-5"
+            style={{ animationDelay: '0.82s' }}
+          >
             <Button href="/#portfolio" variant="primary" arrow>
               Meet Our Brands
             </Button>
             <Button href="/#who-we-are" variant="ghost">
               Why We Build
             </Button>
-          </motion.div>
+          </div>
         </div>
 
         <motion.div

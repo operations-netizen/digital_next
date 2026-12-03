@@ -36,6 +36,26 @@ export default function TextReveal({
   const show = trigger === 'mount' ? true : inView
   const El = Tag as React.ElementType
 
+  // Above the fold: CSS animation (globals.css .anim-line-rise), so the
+  // headline rises from first paint rather than after hydration. Reduced
+  // motion is handled by the stylesheet's media query.
+  if (trigger === 'mount') {
+    return (
+      <El className={className}>
+        {lines.map((line, i) => (
+          <span key={i} className="block overflow-hidden pb-[0.22em] -mb-[0.16em]">
+            <span
+              className="anim-line-rise block"
+              style={{ animationDelay: `${delay + i * 0.09}s` }}
+            >
+              {line}
+            </span>
+          </span>
+        ))}
+      </El>
+    )
+  }
+
   if (reduce) {
     return (
       <El className={className}>

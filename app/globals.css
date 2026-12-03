@@ -115,6 +115,32 @@
   }
 }
 
+/* Above-the-fold entrances (page heroes). Same motion as the Framer
+   versions (TextReveal line rise, Hero fade-up) but in CSS, so they start
+   at first paint instead of waiting for React to hydrate - with Framer the
+   hero copy sat at opacity 0 / clipped until the JS ran, which pushed
+   mobile LCP to ~3.7s. Delay is set per element via inline animationDelay. */
+@keyframes line-rise {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-line-rise {
+  animation: line-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-fade-rise {
+  animation: fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-line-rise,
+  .anim-fade-rise {
+    animation: none;
+  }
+}
+
 /* Ecosystem orbit rotation. Defined here (not only in the Tailwind
    config) so the keyframes always exist even though the component
    applies the animation via inline styles rather than a utility class. */
