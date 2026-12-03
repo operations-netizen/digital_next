@@ -87,7 +87,7 @@ export default function InsightsPage() {
                   {manifesto.map((m) => (
                     <span
                       key={m}
-                      className="font-mono text-[0.6875rem] uppercase tracking-meta text-white/45"
+                      className="font-mono text-[0.6875rem] uppercase tracking-meta text-white/50"
                     >
                       {m}
                     </span>

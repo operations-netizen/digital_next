@@ -485,7 +485,7 @@ export default function AboutPage() {
                   <h3 className="mt-6 font-serif text-[1.625rem] font-light leading-[1.15] tracking-tight text-white transition-transform duration-500 ease-editorial group-hover:translate-x-1 lg:text-[1.75rem]">
                     {p.title}
                   </h3>
-                  <span className="mt-3 block font-mono text-[0.625rem] uppercase tracking-meta text-white/40">
+                  <span className="mt-3 block font-mono text-[0.625rem] uppercase tracking-meta text-white/50">
                     {p.meta}
                   </span>
                   <p className="mt-4 text-[0.9375rem] leading-[1.65] text-white/60 transition-colors duration-500 ease-editorial group-hover:text-white/80">

@@ -721,7 +721,7 @@ export default function CareersPage() {
                       <span className="whitespace-nowrap text-[0.9375rem] text-white transition-[color,transform] duration-300 ease-editorial group-hover:translate-x-1 group-hover:text-accent">
                         {title}
                       </span>
-                      <span className="ml-auto hidden text-right text-[0.8125rem] text-white/45 sm:inline">
+                      <span className="ml-auto hidden text-right text-[0.8125rem] text-white/50 sm:inline">
                         {body}
                       </span>
                     </li>

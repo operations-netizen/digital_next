@@ -82,7 +82,7 @@ export default function PrinciplesPanel({
       </ul>
 
       {/* Stage indicator */}
-      <p className="mt-8 font-mono text-[0.6875rem] tracking-meta text-white/40">
+      <p className="mt-8 font-mono text-[0.6875rem] tracking-meta text-white/50">
         <span className="text-accent">{p.step.split(' / ')[0]}</span> / {p.step.split(' / ')[1]}
       </p>
     </div>

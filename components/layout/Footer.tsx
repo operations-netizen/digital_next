@@ -29,7 +29,7 @@ const social = [
   { label: 'YouTube', href: 'https://www.youtube.com' },
 ]
 
-const heading = 'font-mono text-[0.6875rem] uppercase tracking-meta text-white/40'
+const heading = 'font-mono text-[0.6875rem] uppercase tracking-meta text-white/50'
 const textLink =
   'group inline-flex items-center text-sm text-white/60 transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white'
 
@@ -116,7 +116,7 @@ export default function Footer() {
                       &#8599;
                     </span>
                   </span>
-                  <span className="mt-1 block font-mono text-[0.625rem] uppercase tracking-meta text-white/35">
+                  <span className="mt-1 block font-mono text-[0.625rem] uppercase tracking-meta text-white/50">
                     {CATEGORY[c.id] ?? c.category}
                   </span>
                 </a>
@@ -183,7 +183,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col gap-3 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-3">
             <span>&copy; 2026 Digital Next</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 sm:inline-block" />

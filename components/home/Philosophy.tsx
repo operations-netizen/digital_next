@@ -99,7 +99,7 @@ export default function Philosophy() {
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <p className="mt-10 flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta text-white/40">
+              <p className="mt-10 flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-meta text-white/50">
                 Begin the journey
                 <span aria-hidden="true" className="text-accent">
                   ↓

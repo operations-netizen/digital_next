@@ -370,7 +370,7 @@ export default function EcosystemOrbit() {
                   <span className="font-serif text-sm text-ink">{active.name}</span>
                 )}
               </span>
-              <span className="font-mono text-[0.5625rem] uppercase tracking-meta text-white/45">
+              <span className="font-mono text-[0.5625rem] uppercase tracking-meta text-white/50">
                 {active.founded ? `Est. ${active.founded}` : active.status}
               </span>
             </motion.div>

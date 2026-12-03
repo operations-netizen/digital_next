@@ -27,7 +27,7 @@ export default function GlobalPresence() {
           </div>
 
           <Reveal className="lg:col-span-5 lg:col-start-8 lg:pt-2" delay={0.12}>
-            <span className="block font-mono text-[0.625rem] uppercase tracking-[0.24em] text-white/40">
+            <span className="block font-mono text-[0.625rem] uppercase tracking-[0.24em] text-white/50">
               Where we work
             </span>
             <ul className="mt-6">

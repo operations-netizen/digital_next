@@ -381,7 +381,7 @@ export default function CulturePage() {
             ))}
           </div>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-12 max-w-[40ch] text-[0.8125rem] leading-relaxed text-white/40">
+            <p className="mx-auto mt-12 max-w-[40ch] text-[0.8125rem] leading-relaxed text-white/50">
               Representative of how people describe the work - shared anonymously.
             </p>
           </Reveal>

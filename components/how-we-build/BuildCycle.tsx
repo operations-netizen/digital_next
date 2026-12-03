@@ -227,7 +227,7 @@ export default function BuildCycle() {
             height={120}
             className="h-auto w-[6rem] [filter:brightness(0)_invert(1)]"
           />
-          <span className="mt-3 font-mono text-[0.5625rem] uppercase tracking-meta text-white/40">
+          <span className="mt-3 font-mono text-[0.5625rem] uppercase tracking-meta text-white/50">
             The engine
           </span>
         </div>
@@ -238,7 +238,7 @@ export default function BuildCycle() {
         <div className="relative mx-auto w-full max-w-[15rem]">
           <Ring inView={inView} reduce={reduce} active={active} angle={angle} />
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="font-mono text-[0.625rem] uppercase tracking-meta text-white/35">The engine</span>
+            <span className="font-mono text-[0.625rem] uppercase tracking-meta text-white/50">The engine</span>
           </div>
         </div>
         <ul className="mt-8 flex flex-wrap justify-center gap-2.5">

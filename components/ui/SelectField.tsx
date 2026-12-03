@@ -154,7 +154,7 @@ export default function SelectField({
     <div className="group/f block" ref={rootRef}>
       <span
         id={labelId}
-        className="font-mono text-[0.625rem] uppercase tracking-meta text-white/45 transition-colors duration-300 ease-editorial group-focus-within/f:text-accent"
+        className="font-mono text-[0.625rem] uppercase tracking-meta text-white/50 transition-colors duration-300 ease-editorial group-focus-within/f:text-accent"
       >
         {label}
       </span>
@@ -180,7 +180,7 @@ export default function SelectField({
             'focus-visible:border-accent',
           ].join(' ')}
         >
-          <span className={value ? 'text-white' : 'text-white/35'}>
+          <span className={value ? 'text-white' : 'text-white/50'}>
             {value || placeholder}
           </span>
           <svg

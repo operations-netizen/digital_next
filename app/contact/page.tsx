@@ -119,7 +119,7 @@ export default function ContactPage() {
                           <span className="tabular-nums text-accent/80 transition-colors duration-500 ease-editorial group-hover:text-accent">
                             {String(i + 1).padStart(2, '0')}
                           </span>
-                          <span className="text-white/45">{c.label}</span>
+                          <span className="text-white/50">{c.label}</span>
                         </span>
                         <span className="mt-2 block truncate font-serif text-[1.375rem] tracking-tight text-white transition-[color,transform] duration-500 ease-editorial group-hover:translate-x-1 group-hover:text-accent sm:text-[1.5rem]">
                           {c.value}

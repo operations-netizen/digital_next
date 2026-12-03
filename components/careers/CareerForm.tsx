@@ -18,7 +18,7 @@ const field =
 
 function Label({ children }: { children: string }) {
   return (
-    <span className="font-mono text-[0.625rem] uppercase tracking-meta text-white/45 transition-colors duration-300 ease-editorial group-focus-within/f:text-accent">
+    <span className="font-mono text-[0.625rem] uppercase tracking-meta text-white/50 transition-colors duration-300 ease-editorial group-focus-within/f:text-accent">
       {children}
     </span>
   )
@@ -30,7 +30,7 @@ function Panel({ children, status }: { children: React.ReactNode; status: string
     <div className="border border-white/10 border-t-accent bg-white/[0.02] [border-top-width:2px]">
       <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 font-mono text-[0.625rem] uppercase tracking-meta sm:px-9">
         <span className="text-white/70">Share your profile</span>
-        <span className="text-white/40">{status}</span>
+        <span className="text-white/50">{status}</span>
       </div>
       <div className="px-6 py-8 sm:px-9 sm:py-9">{children}</div>
     </div>
@@ -147,7 +147,7 @@ export default function CareerForm() {
             <span className="block truncate text-[0.9375rem] text-white/80">
               {fileName || 'Upload your resume'}
             </span>
-            <span id="resume-help" className="mt-1 block font-mono text-[0.625rem] uppercase tracking-meta text-white/35">
+            <span id="resume-help" className="mt-1 block font-mono text-[0.625rem] uppercase tracking-meta text-white/50">
               PDF, DOC, or DOCX · Max 5MB
             </span>
           </span>
@@ -184,7 +184,7 @@ export default function CareerForm() {
             </p>
           )}
         </div>
-        <p className="max-w-[36ch] text-[0.75rem] leading-relaxed text-white/40">
+        <p className="max-w-[36ch] text-[0.75rem] leading-relaxed text-white/50">
           We use your details only to consider you for roles across Digital Next
           and its brands. We don&rsquo;t share them with third parties.
         </p>
