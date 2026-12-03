@@ -97,7 +97,11 @@ export default function RootLayout({
           <Footer />
           <BackToTop />
         </MotionProvider>
-        <Analytics />
+        {/* Vercel Analytics only works on Vercel, which serves its script
+            at /_vercel/insights. On the cPanel host that path 404s and logs
+            a console error (Lighthouse Best Practices), so render it only in
+            builds that run on Vercel (VERCEL=1 is set there at build time). */}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   )
