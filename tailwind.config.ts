@@ -1,6 +1,43 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
+
+// Site-wide type scale. Every font size (theme sizes, arbitrary
+// `text-[1.0625rem]`, clamp()s) is multiplied by `--type-scale` (set in
+// globals.css; the nav resets it to 1). Sizes at or below 0.8125rem (13px)
+// never shrink, so the small mono labels stay legible.
+const TYPE_FLOOR = '0.8125rem'
+const scaled = (size: string) =>
+  `max(min(${size}, ${TYPE_FLOOR}), calc(${size} * var(--type-scale, 1)))`
+const isRem = (v: unknown): v is string => typeof v === 'string' && /rem$/.test(v)
+
+type FontSizeValue = string | [string, string | Record<string, string>]
+
+const scaledFontSize = plugin(({ matchUtilities, theme }) => {
+  matchUtilities(
+    {
+      text: (value: FontSizeValue) => {
+        const [size, opts] = Array.isArray(value) ? value : [value, undefined]
+        const o = typeof opts === 'string' ? { lineHeight: opts } : opts ?? {}
+        return {
+          fontSize: scaled(size),
+          ...(o.lineHeight && {
+            lineHeight: isRem(o.lineHeight) ? scaled(o.lineHeight) : o.lineHeight,
+          }),
+          ...(o.letterSpacing && { letterSpacing: o.letterSpacing }),
+          ...(o.fontWeight && { fontWeight: o.fontWeight }),
+        }
+      },
+    },
+    {
+      values: theme('fontSize'),
+      type: ['absolute-size', 'relative-size', 'length', 'percentage'],
+    },
+  )
+})
 
 const config: Config = {
+  // Replaced by `scaledFontSize` below (same API, scaled output).
+  corePlugins: { fontSize: false },
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     // Declared in full rather than via `extend`: extended screens are
@@ -62,7 +99,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [scaledFontSize],
 }
 
 export default config

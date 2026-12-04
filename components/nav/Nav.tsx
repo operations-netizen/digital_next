@@ -125,7 +125,7 @@ export default function Nav() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: EASE }}
       className={[
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out',
+        'fixed inset-x-0 top-0 z-50 [--type-scale:1] transition-all duration-300 ease-out',
         scrolled
           ? dark
             ? 'border-b border-white/10 bg-dark/70 backdrop-blur-md'
