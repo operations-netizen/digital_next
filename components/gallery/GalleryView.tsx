@@ -67,6 +67,7 @@ const CHAPTERS: Chapter[] = [
       { src: 'office-breakout', cls: 'sm:col-span-2 sm:row-span-2', pos: 'object-[50%_60%]' },
       { src: 'office-floor', cls: 'sm:col-span-2' },
       { src: 'office-halloween', cls: 'sm:col-span-2' },
+      { src: 'collabx-team', cls: 'sm:row-span-2', pos: 'object-[50%_38%]' },
       { src: 'collabx-floor' },
       { src: 'collabx-desks' },
     ],

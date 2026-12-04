@@ -125,6 +125,7 @@ export const lifeFrames: LifeFrame[] = [
   { caption: 'Halloween at the office', tag: 'Office', image: '/life/office-halloween.jpg', shape: 'wide' },
   { caption: 'The CollabX floor', tag: 'Office', image: '/life/collabx-floor.jpg' },
   { caption: 'Heads down at CollabX', tag: 'Office', image: '/life/collabx-desks.jpg' },
+  { caption: 'The CollabX team at work', tag: 'Office', image: '/life/collabx-team.jpg', shape: 'tall' },
   { caption: 'Talking shop', tag: 'Events', image: '/life/summit-talk.jpg', shape: 'wide' },
   { caption: 'Meeting the community', tag: 'Events', image: '/life/dws-booth-guest.jpg', shape: 'tall' },
 ]
