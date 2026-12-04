@@ -22,7 +22,7 @@ import PhotoTile from '@/components/gallery/PhotoTile'
 const INTERVAL = 5000
 const byImage = (src: string) => lifeFrames.findIndex((f) => f.image === `/life/${src}.jpg`)
 
-const SLIDES = ['team-outside', 'book-launch-office', 'office-breakout', 'dws-booth', 'summit-conversation'].map(byImage)
+const SLIDES = ['office-lounge', 'team-outside', 'office-team', 'book-launch-office', 'dws-booth', 'office-breakout', 'summit-conversation'].map(byImage)
 
 type Chapter = {
   id: string
@@ -60,11 +60,14 @@ const CHAPTERS: Chapter[] = [
         Where <em className="italic text-accent">the work</em> happens.
       </>
     ),
-    copy: 'One floor, shared by the brands: open desks, teams that sit together, a snooker table for the break between sprints, and the occasional costume party.',
+    copy: 'One floor, shared by the brands: open desks, teams that sit together, snooker and foosball for the break between sprints, and the occasional costume party.',
     grid: 'sm:grid-cols-2 sm:auto-rows-[14rem]',
     photos: [
+      { src: 'office-lounge', cls: 'sm:col-span-2 sm:row-span-2', pos: 'object-[50%_65%]' },
       { src: 'team-outside', cls: 'sm:col-span-2 sm:row-span-2', pos: 'object-[50%_60%]' },
-      { src: 'office-breakout', cls: 'sm:col-span-2 sm:row-span-2', pos: 'object-[50%_60%]' },
+      { src: 'office-team', pos: 'object-[50%_45%]' },
+      { src: 'office-desk-rows' },
+      { src: 'office-breakout', cls: 'sm:col-span-2', pos: 'object-[50%_60%]' },
       { src: 'office-floor', cls: 'sm:col-span-2' },
       { src: 'office-halloween', cls: 'sm:col-span-2' },
       { src: 'collabx-team', cls: 'sm:row-span-2', pos: 'object-[50%_38%]' },
