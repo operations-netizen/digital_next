@@ -45,21 +45,11 @@ export default function AboutStats() {
   return (
     <section className="py-12 sm:py-14 lg:py-16">
       <div className="shell">
-        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <h2 className="display max-w-[18ch] text-statement">
-                A group with <em className="italic text-accent">real scale</em>.
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal className="lg:col-span-4 lg:col-start-9 lg:pb-2" delay={0.12}>
-            <p className="max-w-[38ch] text-base leading-[1.7] text-muted">
-              Independent brands, one shared platform. These are the group
-              figures behind that model.
-            </p>
-          </Reveal>
-        </div>
+        <Reveal>
+          <h2 className="display max-w-[18ch] text-statement">
+            A group with <em className="italic text-accent">real scale</em>.
+          </h2>
+        </Reveal>
 
         <dl className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {impactStats.map((s, i) => (
